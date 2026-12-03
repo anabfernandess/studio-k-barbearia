@@ -17,6 +17,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- GSAP (para a animação fluida da malha e dos pontos) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -62,6 +65,101 @@
       100% { transform: translate(2%, 2%); }
     }
 
+    /* Efeito Interativo Net & Dots (Hero Background) */
+    .hero-pattern-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    }
+
+    .dots {
+      --mask-size: 20vw;
+      --mask-x: 28%;
+      --mask-y: 45%;
+      --dots-base-color: rgba(255, 255, 255, 0.12);
+      --dots-glow-color: rgba(255, 59, 0, 0.9);
+      --dots-size: 36px;
+
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0% 50% 0% 0%);
+    }
+
+    @media (max-width: 768px) {
+      .dots {
+        --mask-size: 38vw;
+        --dots-size: 28px;
+        clip-path: inset(0% 0% 50% 0%);
+      }
+    }
+
+    .dots > div {
+      position: absolute;
+      inset: 0;
+    }
+
+    .dots-base {
+      background: radial-gradient(circle at center, var(--dots-base-color) 1.2px, transparent 1.2px);
+      background-size: var(--dots-size) var(--dots-size);
+    }
+
+    .dots-glow {
+      background: radial-gradient(circle at center, var(--dots-glow-color) 2.2px, transparent 2.2px);
+      background-size: var(--dots-size) var(--dots-size);
+      mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
+      -webkit-mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
+      mask-size: 100% 100%;
+    }
+
+    .net {
+      --mask-size: 24vw;
+      --mask-x: 72%;
+      --mask-y: 45%;
+      --net-base-color: rgba(255, 255, 255, 0.045);
+      --net-glow-color: rgba(255, 59, 0, 0.35);
+      --net-size: 36px;
+
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0% 0% 0% 50%);
+    }
+
+    @media (max-width: 768px) {
+      .net {
+        --mask-size: 46vw;
+        --net-size: 28px;
+        clip-path: inset(50% 0% 0% 0%);
+      }
+    }
+
+    .net > div {
+      position: absolute;
+      inset: 0;
+    }
+
+    .net-base {
+      background:
+        repeating-linear-gradient(to right, transparent, transparent var(--net-size), var(--net-base-color) var(--net-size), var(--net-base-color) calc(var(--net-size) + 1px)),
+        repeating-linear-gradient(to bottom, transparent, transparent var(--net-size), var(--net-base-color) var(--net-size), var(--net-base-color) calc(var(--net-size) + 1px));
+    }
+
+    .net-glow {
+      background:
+        repeating-linear-gradient(to right, transparent, transparent var(--net-size), var(--net-glow-color) var(--net-size), var(--net-glow-color) calc(var(--net-size) + 1px)),
+        repeating-linear-gradient(to bottom, transparent, transparent var(--net-size), var(--net-glow-color) var(--net-size), var(--net-glow-color) calc(var(--net-size) + 1px));
+      mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
+      -webkit-mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
+      mask-size: 100% 100%;
+    }
+
     /* Brilho sutil para destaques de assinatura */
     .signal-glow {
       box-shadow: 0 0 45px -12px rgba(255, 59, 0, 0.35);
@@ -81,7 +179,7 @@
   <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- TOP BAR DE ESCASSEZ -->
-  <div class="bg-surface border-b border-white/10 py-2.5 px-4 text-center">
+  <div class="relative z-50 bg-surface border-b border-white/10 py-2.5 px-4 text-center">
     <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-300 flex items-center justify-center gap-2">
       <span class="w-2 h-2 rounded-full bg-signal animate-ping"></span>
       <span>Clube de Assinatura • <strong class="text-white">92% das vagas de Dezembro preenchidas</strong> (restam 4 vagas)</span>
@@ -89,7 +187,7 @@
   </div>
 
   <!-- NAVBAR MINIMALISTA -->
-  <header class="sticky top-0 z-50 bg-void/85 backdrop-blur-md border-b border-white/10">
+  <header class="sticky top-0 z-50 bg-void/80 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
@@ -110,17 +208,30 @@
     </div>
   </header>
 
-  <!-- HERO SECTION FOCADA EM ASSINATURA + CARTÃO VIP -->
-  <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-white/10">
+  <!-- HERO SECTION COM MALHA & PONTOS INTERATIVOS -->
+  <section id="hero-section" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-white/10 overflow-hidden">
+    
+    <!-- Efeito de Fundo Net & Dots -->
+    <div class="hero-pattern-wrap" aria-hidden="true">
+      <div class="net">
+        <div class="net-base"></div>
+        <div class="net-glow"></div>
+      </div>
+      <div class="dots">
+        <div class="dots-base"></div>
+        <div class="dots-glow"></div>
+      </div>
+    </div>
+
     <!-- Luz ambiente sutil -->
-    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-signal/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-signal/10 blur-[130px] pointer-events-none"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- Coluna Esquerda: Proposta de Assinatura -->
         <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-signal/40 bg-signal/10 text-xs font-medium text-signal">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-signal/40 bg-void/80 backdrop-blur-sm text-xs font-medium text-signal">
             <i data-lucide="crown" class="w-3.5 h-3.5"></i>
             <span class="font-mono text-[11px] uppercase tracking-wider font-semibold">Barbearia por Assinatura</span>
           </div>
@@ -129,7 +240,7 @@
             Sempre na <span class="text-signal">régua</span>, o mês inteiro.
           </h1>
 
-          <p class="text-base sm:text-lg text-muted max-w-lg leading-relaxed">
+          <p class="text-base sm:text-lg text-zinc-300 max-w-lg leading-relaxed">
             Corte o cabelo e faça a barba quantas vezes quiser por um valor fixo mensal. Sem surpresas na hora de pagar, sem fidelidade e com prioridade na agenda.
           </p>
 
@@ -138,7 +249,7 @@
               <span>Ver Planos a partir de R$ 139</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            <a href="#agendar" class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 hover:border-white text-white font-semibold text-sm transition-all">
+            <a href="#agendar" class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-void/70 backdrop-blur-sm border border-white/20 hover:border-white text-white font-semibold text-sm transition-all">
               Agendar Corte Avulso
             </a>
           </div>
@@ -162,7 +273,6 @@
         <!-- Coluna Direita: Cartão VIP Interativo -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div id="vip-card" class="vip-card w-full max-w-md rounded-3xl p-7 sm:p-8 border border-white/15 shadow-2xl relative overflow-hidden">
-            <!-- Detalhe de brilho canto superior -->
             <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-signal/25 blur-2xl pointer-events-none"></div>
 
             <div class="flex items-center justify-between">
@@ -202,7 +312,7 @@
               <span class="text-white">4.9 ★ GOOGLE</span>
             </div>
           </div>
-          <p class="font-mono text-[11px] text-muted mt-3">Passe o cursor sobre o cartão • Passe digital imediato</p>
+          <p class="font-mono text-[11px] text-muted mt-3">Passe o cursor sobre a tela • Passe digital imediato</p>
         </div>
 
       </div>
@@ -274,7 +384,7 @@
     </div>
   </section>
 
-  <!-- PLANOS DE ASSINATURA (DESTAQUE PRINCIPAL) -->
+  <!-- PLANOS DE ASSINATURA -->
   <section id="planos" class="py-24 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
@@ -316,7 +426,7 @@
           </button>
         </div>
 
-        <!-- Plano 2 (Mais Assinado - Destaque) -->
+        <!-- Plano 2 (Destaque) -->
         <div class="rounded-3xl bg-panel border-2 border-signal p-8 flex flex-col justify-between relative signal-glow">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-signal text-white font-mono text-[10px] font-bold uppercase tracking-widest">
             Mais Assinado • Vagas Limitadas
@@ -373,7 +483,7 @@
 
       </div>
 
-      <!-- COMPARATIVO RÁPIDO: AVULSO VS ASSINANTE -->
+      <!-- COMPARATIVO RÁPIDO -->
       <div class="mt-16 rounded-2xl bg-surface border border-white/10 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="space-y-3">
           <p class="font-mono text-xs uppercase tracking-wider text-muted">Cliente Avulso</p>
@@ -395,7 +505,7 @@
     </div>
   </section>
 
-  <!-- GALERIA DE CORTES (PROVA VISUAL) -->
+  <!-- GALERIA DE CORTES -->
   <section class="py-20 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex items-end justify-between mb-10">
@@ -430,7 +540,7 @@
     </div>
   </section>
 
-  <!-- TABELA AVULSA (ÂNCORA DE PREÇO) -->
+  <!-- TABELA AVULSA -->
   <section id="avulsos" class="py-24 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/15">
@@ -565,7 +675,7 @@
     </div>
   </section>
 
-  <!-- FOOTER UNIFICADO (MAPS + AVALIAÇÃO GOOGLE + REDES) -->
+  <!-- FOOTER UNIFICADO -->
   <footer class="border-t border-white/10 py-14 bg-surface/40 text-xs text-muted">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
       <div class="space-y-2">
@@ -598,7 +708,44 @@
   <script>
     lucide.createIcons();
 
-    // Efeito 3D sutil no Cartão VIP ao mover o mouse
+    // Animação Net & Dots com GSAP seguindo o ponteiro
+    const patterns = document.querySelectorAll('.dots, .net');
+    let userMovedPointer = false;
+
+    window.addEventListener('pointermove', (e) => {
+      userMovedPointer = true;
+      patterns.forEach((pattern) => {
+        const rect = pattern.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+        gsap.to(pattern, {
+          duration: 1.2,
+          ease: 'power4.out',
+          overwrite: true,
+          '--mask-x': `${x}%`,
+          '--mask-y': `${y}%`,
+        });
+      });
+    });
+
+    // Movimento automático suave para celular / antes de mover o mouse
+    let angle = 0;
+    function ambientGlowLoop() {
+      if (!userMovedPointer) {
+        angle += 0.018;
+        const x = 50 + Math.cos(angle) * 28;
+        const y = 45 + Math.sin(angle * 0.8) * 22;
+        patterns.forEach((pattern) => {
+          pattern.style.setProperty('--mask-x', `${x}%`);
+          pattern.style.setProperty('--mask-y', `${y}%`);
+        });
+      }
+      requestAnimationFrame(ambientGlowLoop);
+    }
+    ambientGlowLoop();
+
+    // Efeito 3D sutil no Cartão VIP
     const vipCard = document.getElementById('vip-card');
     vipCard.addEventListener('mousemove', (e) => {
       const rect = vipCard.getBoundingClientRect();

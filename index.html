@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STUDIO K — Barbearia por Assinatura & Visagismo</title>
-  <meta name="description" content="Cabelo e barba sempre na régua por um valor fixo mensal. Agende sem login direto pelo WhatsApp." />
+  <title>STUDIO K — Barbearia, Visagismo & Clube de Assinatura</title>
+  <meta name="description" content="Técnica no corte, personalidade no resultado. Cabelo e barba sempre na régua com nosso Clube de Assinatura ou atendimento avulso." />
 
-  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk, Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,18 +25,20 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
             display: ['Space Grotesk', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#070707',
-            surface: '#111111',
-            panel: '#161616',
-            paper: '#F5F5F3',
-            muted: '#8E8E93',
-            signal: '#FF3B00',
-            signalHover: '#E03500',
+            espresso: '#0A0908',
+            roast: '#141210',
+            walnut: '#1D1916',
+            cream: '#F4EFEA',
+            stone: '#9C948C',
+            amber: '#D96B27',
+            amberHover: '#C25A1A',
+            gold: '#C89B63',
           }
         }
       }
@@ -44,7 +46,7 @@
   </script>
 
   <style>
-    /* Granulação sutil */
+    /* Granulação cinematográfica sutil */
     .noise-overlay {
       position: fixed;
       inset: -50%;
@@ -52,36 +54,35 @@
       height: 200%;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      animation: noiseShift 0.4s steps(4) infinite;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: noiseShift 0.45s steps(4) infinite;
     }
 
     @keyframes noiseShift {
       0% { transform: translate(0, 0); }
-      25% { transform: translate(-3%, 3%); }
-      50% { transform: translate(3%, -2%); }
-      75% { transform: translate(-2%, -3%); }
+      25% { transform: translate(-2%, 2%); }
+      50% { transform: translate(2%, -2%); }
+      75% { transform: translate(-2%, -2%); }
       100% { transform: translate(2%, 2%); }
     }
 
-    /* Fundo Interativo Net & Dots */
+    /* Malha & Pontos Interativos sobre a Hero Fotográfica */
     .hero-pattern-wrap {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      z-index: 0;
-      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      z-index: 2;
+      mix-blend-mode: screen;
     }
 
     .dots {
       --mask-size: 22vw;
       --mask-x: 28%;
       --mask-y: 45%;
-      --dots-base-color: rgba(255, 255, 255, 0.11);
-      --dots-glow-color: rgba(255, 59, 0, 0.85);
+      --dots-base-color: rgba(244, 239, 234, 0.08);
+      --dots-glow-color: rgba(217, 107, 39, 0.85);
       --dots-size: 34px;
       position: absolute;
       inset: 0;
@@ -112,8 +113,8 @@
       --mask-size: 25vw;
       --mask-x: 72%;
       --mask-y: 45%;
-      --net-base-color: rgba(255, 255, 255, 0.04);
-      --net-glow-color: rgba(255, 59, 0, 0.32);
+      --net-base-color: rgba(244, 239, 234, 0.035);
+      --net-glow-color: rgba(200, 155, 99, 0.35);
       --net-size: 34px;
       position: absolute;
       inset: 0;
@@ -142,50 +143,56 @@
       -webkit-mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
     }
 
-    .signal-glow {
-      box-shadow: 0 0 40px -12px rgba(255, 59, 0, 0.35);
+    .amber-glow {
+      box-shadow: 0 12px 40px -10px rgba(217, 107, 39, 0.42);
     }
 
-    .vip-card {
-      background: linear-gradient(135deg, #1a1a1a 0%, #0b0b0b 55%, #1f1410 100%);
-      transition: transform 0.2s ease-out;
-      transform-style: preserve-3d;
-    }
-
-    /* Esconder barra de rolagem do carrossel mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-void text-paper antialiased selection:bg-signal selection:text-white overflow-x-hidden">
+<body class="bg-espresso text-cream antialiased selection:bg-amber selection:text-white overflow-x-hidden">
 
   <div class="noise-overlay" aria-hidden="true"></div>
 
-  <!-- NAVBAR LIMPA E COMPACTA -->
-  <header class="sticky top-0 z-50 bg-void/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-5 h-16 sm:h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
-        <span class="font-display font-bold text-lg sm:text-xl tracking-tight uppercase text-white">STUDIO K</span>
-        <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-zinc-300">CLUB</span>
+  <!-- NAVBAR EDITORIAL -->
+  <header class="sticky top-0 z-50 bg-espresso/85 backdrop-blur-md border-b border-cream/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber"></span>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight uppercase text-cream">STUDIO K</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border border-gold/30 text-gold">RJ</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-muted">
-        <a href="#clube" class="hover:text-white transition-colors">Assinatura</a>
-        <a href="#avulsos" class="hover:text-white transition-colors">Avulsos</a>
-        <a href="#agendar" class="hover:text-white transition-colors">Agendar</a>
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-stone">
+        <a href="#experiencia" class="hover:text-cream transition-colors">A Experiência</a>
+        <a href="#clube" class="hover:text-cream transition-colors">Assinatura</a>
+        <a href="#avulsos" class="hover:text-cream transition-colors">Serviços</a>
+        <a href="#agendar" class="hover:text-cream transition-colors">Agendar</a>
       </nav>
 
-      <a href="#agendar" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-signal hover:bg-signalHover text-white text-xs font-semibold uppercase tracking-wider transition-all">
-        Agendar
+      <a href="#agendar" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-amber hover:bg-amberHover text-white text-xs font-semibold uppercase tracking-wider transition-all">
+        Agendar Horário
       </a>
     </div>
   </header>
 
-  <!-- HERO SECTION ENXUTA (FOCO DIRETO NA AÇÃO) -->
-  <section class="relative pt-10 pb-14 sm:pt-20 sm:pb-24 border-b border-white/10 overflow-hidden">
+  <!-- HERO FOTOGRÁFICA FULL-BLEED + MALHA INTERATIVA -->
+  <section class="relative min-h-[82vh] sm:min-h-[88vh] flex items-end sm:items-center border-b border-cream/10 overflow-hidden">
     
-    <!-- Fundo Net & Dots -->
+    <!-- Fotografia de Fundo Quente e Atmosférica -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=85" 
+        alt="Ambiente clássico e iluminação quente do Studio K" 
+        class="w-full h-full object-cover object-center scale-105 brightness-[0.42] contrast-[1.08]"
+      />
+      <!-- Vinheta editorial para leitura impecável -->
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-espresso/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/45 to-transparent"></div>
+    </div>
+
+    <!-- Camada Interativa Net & Dots -->
     <div class="hero-pattern-wrap" aria-hidden="true">
       <div class="net">
         <div class="net-base"></div>
@@ -197,157 +204,211 @@
       </div>
     </div>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        
-        <!-- Conteúdo Principal -->
-        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-signal/40 bg-void/80 backdrop-blur-sm text-[11px] font-mono uppercase tracking-wider text-signal">
-            <span class="w-1.5 h-1.5 rounded-full bg-signal animate-ping"></span>
-            <span>Clube de Assinatura • 4 vagas restantes</span>
-          </div>
-
-          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] tracking-tighter leading-[0.98] uppercase text-white">
-            Sempre na <span class="text-signal">régua</span>, o mês inteiro.
-          </h1>
-
-          <p class="text-sm sm:text-lg text-zinc-300 max-w-md leading-relaxed">
-            Cortes e barba ilimitados por um valor fixo mensal, sem fidelidade. Prefere pagar por visita? Agende avulso em 15 segundos.
-          </p>
-
-          <!-- Botões de Ação Direta -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <a href="#clube" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all signal-glow">
-              <span>Conhecer Planos (R$ 119+)</span>
-              <i data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-            <a href="#agendar" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-void/80 backdrop-blur-sm border border-white/20 hover:border-white text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
-              <span>Agendar Horário</span>
-            </a>
-          </div>
-
-          <!-- Selo compacto exclusivo no Mobile (substitui o cartão gigante) -->
-          <div class="lg:hidden flex items-center justify-between p-4 rounded-2xl bg-surface/90 border border-white/10 backdrop-blur-sm">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-signal/15 text-signal flex items-center justify-center shrink-0">
-                <i data-lucide="crown" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="font-display font-bold text-sm text-white uppercase">Member Pass Ilimitado</p>
-                <p class="font-mono text-[11px] text-muted">Prioridade Sex/Sáb • Sem multa</p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-signal font-bold">4.9 ★</span>
-          </div>
+    <!-- Conteúdo Editorial -->
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-24 w-full">
+      <div class="max-w-2xl space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gold/30 bg-espresso/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-widest text-gold">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber animate-ping"></span>
+          <span>Clube de Assinatura & Visagismo • 4 vagas</span>
         </div>
 
-        <!-- Cartão VIP 3D apenas no Desktop (lg:block) para não poluir o Mobile -->
-        <div class="hidden lg:flex lg:col-span-5 flex-col items-center">
-          <div id="vip-card" class="vip-card w-full max-w-md rounded-3xl p-8 border border-white/15 shadow-2xl relative overflow-hidden">
-            <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-signal/25 blur-2xl pointer-events-none"></div>
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[74px] tracking-tight leading-[0.98] text-cream">
+          O clássico carioca, <br/>
+          <span class="font-serif italic font-normal text-5xl sm:text-7xl lg:text-[84px] text-amber">sempre na régua.</span>
+        </h1>
 
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
-                <span class="font-display font-bold text-lg tracking-tight uppercase text-white">STUDIO K</span>
-              </div>
-              <span class="font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-signal text-white font-bold">
-                MEMBER PASS
-              </span>
-            </div>
+        <p class="text-sm sm:text-lg text-cream/80 max-w-lg leading-relaxed">
+          Corte, barba com toalha quente e acabamento impecável o mês inteiro por um valor fixo — ou agende seu horário avulso em 15 segundos.
+        </p>
 
-            <div class="my-9 space-y-2">
-              <p class="font-mono text-xs uppercase tracking-widest text-muted">Acesso Total • Clube Mensal</p>
-              <p class="font-display font-bold text-3xl text-white tracking-tight">
-                CORTE + BARBA <br/>ILIMITADOS
-              </p>
-            </div>
-
-            <div class="space-y-2.5 border-t border-white/10 pt-5 text-xs text-zinc-300">
-              <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-signal"></i> Agendamento prioritário</span>
-                <span class="font-mono text-zinc-400">INCLUSO</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-signal"></i> Pezinho e sobrancelha livres</span>
-                <span class="font-mono text-zinc-400">INCLUSO</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-signal"></i> Desconto em produtos</span>
-                <span class="font-mono text-signal font-bold">15% OFF</span>
-              </div>
-            </div>
-          </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <a href="#clube" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow">
+            <span>Conhecer o Clube (R$ 119+)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#agendar" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-espresso/60 hover:bg-espresso backdrop-blur-md border border-cream/25 hover:border-cream text-cream font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
+            <span>Agendar Corte Avulso</span>
+          </a>
         </div>
 
+        <!-- Selos de Confiança (estilo Barbearia Carioca) -->
+        <div class="pt-6 border-t border-cream/15 grid grid-cols-3 gap-4 max-w-md text-xs">
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-cream">4.9 ★</p>
+            <p class="text-stone text-[11px]">Avaliação Google</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-cream">Ilimitado</p>
+            <p class="text-stone text-[11px]">Cortes no Clube</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-gold">Sem Login</p>
+            <p class="text-stone text-[11px]">Direto no WhatsApp</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO UNIFICADA: PLANOS + ECONOMIA EM ABAS (ZERO POLUIÇÃO VISUAL) -->
-  <section id="clube" class="py-16 sm:py-24 border-b border-white/10">
-    <div class="max-w-3xl mx-auto px-5">
-      <div class="text-center space-y-2 mb-8">
-        <span class="font-mono text-xs uppercase tracking-widest text-signal">Assinatura Mensal</span>
-        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase text-white">
-          Escolha seu Passe
-        </h2>
-        <p class="text-xs sm:text-sm text-muted">Toque no plano para ver quanto você economiza no mês.</p>
+  <!-- A EXPERIÊNCIA + LOOKBOOK FOTOGRÁFICO QUENTE -->
+  <section id="experiencia" class="py-16 sm:py-24 border-b border-cream/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+      
+      <!-- Bloco Editorial Dividido (Foto + Pilares Numerados) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[5/4] border border-cream/10 shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85" 
+              alt="Barbeiro cuidando do acabamento na navalha" 
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-espresso/85 backdrop-blur-md border border-cream/10 flex items-center justify-between">
+              <div>
+                <p class="font-serif italic text-xl text-cream">“Seu tempo. Seu estilo. Seu lugar.”</p>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-gold mt-0.5">Toalha quente • Visagismo • Café & Cerveja</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-7">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amber">A Experiência Studio K</span>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-cream mt-2">
+              Técnica no corte. <br/>
+              <span class="font-serif italic font-normal text-4xl sm:text-5xl text-gold">Personalidade no resultado.</span>
+            </h2>
+          </div>
+
+          <div class="space-y-5 divide-y divide-cream/10">
+            <div class="pt-4 first:pt-0 flex gap-4">
+              <span class="font-mono text-xs text-amber font-bold pt-1">01</span>
+              <div>
+                <h3 class="font-display font-bold text-lg text-cream">Escutar antes da tesoura</h3>
+                <p class="text-sm text-stone mt-1">Entendemos o formato do seu rosto, rotina e o caimento natural antes de começar.</p>
+              </div>
+            </div>
+            <div class="pt-4 flex gap-4">
+              <span class="font-mono text-xs text-amber font-bold pt-1">02</span>
+              <div>
+                <h3 class="font-display font-bold text-lg text-cream">Ritual completo sem pressa</h3>
+                <p class="text-sm text-stone mt-1">Barboterapia com toalha quente, óleos essenciais e acabamento preciso na navalha.</p>
+              </div>
+            </div>
+            <div class="pt-4 flex gap-4">
+              <span class="font-mono text-xs text-amber font-bold pt-1">03</span>
+              <div>
+                <h3 class="font-display font-bold text-lg text-cream">Sempre alinhado por assinatura</h3>
+                <p class="text-sm text-stone mt-1">Assinantes mantêm o degradê e a barba renovados toda semana sem pensar na conta.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Seletor em Abas Compactas -->
-      <div class="grid grid-cols-3 p-1.5 rounded-2xl bg-surface border border-white/10 mb-6">
-        <button type="button" id="tab-combo" onclick="switchPlan('combo')" class="plan-tab py-3 px-2 rounded-xl bg-signal text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+      <!-- Lookbook Fotográfico Vivo (Carrossel no celular, Grid 4 colunas no desktop) -->
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <span class="font-mono text-xs uppercase tracking-widest text-gold">Resultados Reais • @studiokbarbearia</span>
+          <span class="sm:hidden font-mono text-[11px] text-stone">Deslize →</span>
+        </div>
+
+        <div class="flex sm:grid sm:grid-cols-4 gap-3.5 overflow-x-auto no-scrollbar snap-x">
+          <div class="w-48 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-roast border border-cream/10 relative group">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=85" alt="Degradê Navalhado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-espresso/90 to-transparent">
+              <span class="font-mono text-[11px] text-cream">Fade & Navalha</span>
+            </div>
+          </div>
+          <div class="w-48 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-roast border border-cream/10 relative group">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=85" alt="Barboterapia Tradicional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-espresso/90 to-transparent">
+              <span class="font-mono text-[11px] text-cream">Barboterapia</span>
+            </div>
+          </div>
+          <div class="w-48 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-roast border border-cream/10 relative group">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=85" alt="Corte Clássico Tesoura" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-espresso/90 to-transparent">
+              <span class="font-mono text-[11px] text-cream">Social Tesoura</span>
+            </div>
+          </div>
+          <div class="w-48 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-roast border border-cream/10 relative group">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=600&q=85" alt="Ambiente Studio K" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-espresso/90 to-transparent">
+              <span class="font-mono text-[11px] text-cream">Nosso Espaço</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLUBE DE ASSINATURA EM ABAS COMPACTAS -->
+  <section id="clube" class="py-16 sm:py-24 border-b border-cream/10 bg-roast/50">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center space-y-2 mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-amber">Assinatura Mensal</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-cream">
+          Escolha seu <span class="font-serif italic font-normal text-4xl sm:text-5xl text-gold">Passe VIP</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-stone">Cortes ilimitados sem fidelidade. Toque para comparar.</p>
+      </div>
+
+      <!-- Abas -->
+      <div class="grid grid-cols-3 p-1.5 rounded-2xl bg-espresso border border-cream/10 mb-6">
+        <button type="button" id="tab-combo" onclick="switchPlan('combo')" class="plan-tab py-3 px-2 rounded-xl bg-amber text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           Corte + Barba
         </button>
-        <button type="button" id="tab-corte" onclick="switchPlan('corte')" class="plan-tab py-3 px-2 rounded-xl text-zinc-400 hover:text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+        <button type="button" id="tab-corte" onclick="switchPlan('corte')" class="plan-tab py-3 px-2 rounded-xl text-stone hover:text-cream font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           Só Corte
         </button>
-        <button type="button" id="tab-barba" onclick="switchPlan('barba')" class="plan-tab py-3 px-2 rounded-xl text-zinc-400 hover:text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+        <button type="button" id="tab-barba" onclick="switchPlan('barba')" class="plan-tab py-3 px-2 rounded-xl text-stone hover:text-cream font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           Só Barba
         </button>
       </div>
 
       <!-- Card Único Dinâmico -->
-      <div class="rounded-3xl bg-surface border border-white/15 p-6 sm:p-10 space-y-7 relative overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div class="rounded-3xl bg-espresso border border-cream/15 p-6 sm:p-10 space-y-7 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-cream/10">
           <div>
-            <span id="plan-badge" class="inline-block font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-signal/15 text-signal font-bold mb-2">
+            <span id="plan-badge" class="inline-block font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber/15 text-amber font-bold mb-2">
               Mais Assinado
             </span>
-            <h3 id="plan-title" class="font-display font-bold text-2xl sm:text-3xl uppercase text-white">
+            <h3 id="plan-title" class="font-display font-bold text-2xl sm:text-3xl text-cream">
               Corte + Barba Ilimitados
             </h3>
           </div>
           <div class="sm:text-right">
             <div class="flex items-baseline sm:justify-end gap-1">
-              <span id="plan-price" class="font-display font-bold text-4xl sm:text-5xl text-white">R$ 209</span>
-              <span class="font-mono text-xs text-muted">/mês</span>
+              <span id="plan-price" class="font-display font-bold text-4xl sm:text-5xl text-cream">R$ 209</span>
+              <span class="font-mono text-xs text-stone">/mês</span>
             </div>
-            <p class="font-mono text-[11px] text-zinc-400 mt-1">Sem fidelidade • Cancele quando quiser</p>
+            <p class="font-mono text-[11px] text-stone mt-1">Cancele quando quiser</p>
           </div>
         </div>
 
-        <!-- Comparativo Integrado (Economia em 1 linha) -->
-        <div class="rounded-2xl bg-void border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Economia em 1 faixa -->
+        <div class="rounded-2xl bg-roast border border-gold/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-0.5">
-            <p class="text-xs text-muted">Indo 3x no mês no avulso: <span id="plan-avulso" class="line-through text-zinc-400 font-mono">R$ 345</span></p>
-            <p id="plan-saving" class="text-sm font-medium text-white">Você economiza <strong class="text-signal">R$ 136/mês</strong> (R$ 1.632/ano)</p>
+            <p class="text-xs text-stone">Indo 3x no mês no avulso: <span id="plan-avulso" class="line-through text-cream/50 font-mono">R$ 345</span></p>
+            <p id="plan-saving" class="text-sm font-medium text-cream">Você economiza <strong class="text-amber">R$ 136/mês</strong> (R$ 1.632/ano)</p>
           </div>
-          <span id="plan-per-visit" class="self-start sm:self-center font-mono text-[11px] px-3 py-1.5 rounded-lg bg-white/5 text-zinc-300">
+          <span id="plan-per-visit" class="self-start sm:self-center font-mono text-[11px] px-3 py-1.5 rounded-lg bg-gold/10 text-gold font-semibold">
             ~R$ 69 por visita
           </span>
         </div>
 
-        <!-- Benefícios Enxutos -->
-        <ul id="plan-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-300">
-          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Cortes ilimitados (Seg a Sáb)</li>
-          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Barboterapia com toalha quente</li>
-          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Prioridade na agenda Sex/Sáb</li>
-          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> 15% OFF em produtos da loja</li>
+        <!-- Benefícios -->
+        <ul id="plan-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-cream/90">
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber shrink-0"></i> Cortes ilimitados (Seg a Sáb)</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber shrink-0"></i> Barboterapia com toalha quente</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber shrink-0"></i> Prioridade na agenda Sex/Sáb</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber shrink-0"></i> 15% OFF em produtos da loja</li>
         </ul>
 
-        <button type="button" onclick="bookSelectedPlan()" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all signal-glow flex items-center justify-center gap-2">
+        <button type="button" onclick="bookSelectedPlan()" class="w-full py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow flex items-center justify-center gap-2">
           <span>Assinar e Marcar 1º Horário</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
@@ -355,83 +416,52 @@
     </div>
   </section>
 
-  <!-- TABELA AVULSA COMPACTA + GALERIA HORIZONTAL -->
-  <section id="avulsos" class="py-16 sm:py-24 border-b border-white/10">
-    <div class="max-w-3xl mx-auto px-5 space-y-14">
-      
-      <!-- Lista Avulsa Direta -->
-      <div>
-        <div class="flex items-end justify-between gap-4 pb-5 border-b border-white/15">
+  <!-- SERVIÇOS AVULSOS -->
+  <section id="avulsos" class="py-16 sm:py-24 border-b border-cream/10">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="flex items-end justify-between gap-4 pb-5 border-b border-cream/15">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-gold">Atendimento Avulso</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-cream mt-1">
+            Tabela de Serviços
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] text-amber">Toque para agendar ↓</span>
+      </div>
+
+      <div class="divide-y divide-cream/10">
+        <button type="button" onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="w-full py-4.5 py-4 flex items-center justify-between text-left group">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Sem Assinatura</span>
-            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight uppercase text-white mt-1">
-              Serviços Avulsos
-            </h2>
+            <p class="font-display font-bold text-base sm:text-lg text-cream group-hover:text-amber transition-colors">Combo Corte + Barboterapia</p>
+            <p class="text-xs text-stone">75 min • Inclui toalha quente e acabamento de sobrancelha</p>
           </div>
-          <span class="font-mono text-[11px] text-signal">Toque para agendar ↓</span>
-        </div>
+          <span class="font-mono font-bold text-base sm:text-lg text-cream ml-4">R$ 115</span>
+        </button>
 
-        <div class="divide-y divide-white/10">
-          <button type="button" onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="w-full py-4 flex items-center justify-between text-left group">
-            <div>
-              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Combo Corte + Barboterapia</p>
-              <p class="text-xs text-muted">75 min • Inclui toalha quente e sobrancelha</p>
-            </div>
-            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 115</span>
-          </button>
+        <button type="button" onclick="chooseService('Avulso: Degradê Navalhado (Fade) — R$ 70')" class="w-full py-4 flex items-center justify-between text-left group">
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-cream group-hover:text-amber transition-colors">Degradê Navalhado (Fade)</p>
+            <p class="text-xs text-stone">45 min • Lavagem e finalização</p>
+          </div>
+          <span class="font-mono font-bold text-base sm:text-lg text-cream ml-4">R$ 70</span>
+        </button>
 
-          <button type="button" onclick="chooseService('Avulso: Degradê Navalhado (Fade) — R$ 70')" class="w-full py-4 flex items-center justify-between text-left group">
-            <div>
-              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Degradê Navalhado (Fade)</p>
-              <p class="text-xs text-muted">45 min • Lavagem e finalização</p>
-            </div>
-            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 70</span>
-          </button>
+        <button type="button" onclick="chooseService('Avulso: Corte Social na Tesoura — R$ 75')" class="w-full py-4 flex items-center justify-between text-left group">
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-cream group-hover:text-amber transition-colors">Corte Social na Tesoura</p>
+            <p class="text-xs text-stone">50 min • Visagismo e caimento natural</p>
+          </div>
+          <span class="font-mono font-bold text-base sm:text-lg text-cream ml-4">R$ 75</span>
+        </button>
 
-          <button type="button" onclick="chooseService('Avulso: Corte Social na Tesoura — R$ 75')" class="w-full py-4 flex items-center justify-between text-left group">
-            <div>
-              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Corte Social na Tesoura</p>
-              <p class="text-xs text-muted">50 min • Visagismo e caimento natural</p>
-            </div>
-            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 75</span>
-          </button>
-
-          <button type="button" onclick="chooseService('Avulso: Barboterapia Tradicional — R$ 60')" class="w-full py-4 flex items-center justify-between text-left group">
-            <div>
-              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Barboterapia Tradicional</p>
-              <p class="text-xs text-muted">35 min • Óleos essenciais e esfoliação</p>
-            </div>
-            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 60</span>
-          </button>
-        </div>
+        <button type="button" onclick="chooseService('Avulso: Barboterapia Tradicional — R$ 60')" class="w-full py-4 flex items-center justify-between text-left group">
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-cream group-hover:text-amber transition-colors">Barboterapia Tradicional</p>
+            <p class="text-xs text-stone">35 min • Óleos essenciais, toalha quente e pós-barba</p>
+          </div>
+          <span class="font-mono font-bold text-base sm:text-lg text-cream ml-4">R$ 60</span>
+        </button>
       </div>
-
-      <!-- Galeria Compacta (Carrossel horizontal no celular, grid 4 colunas no desktop) -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">Resultados Reais</span>
-          <span class="sm:hidden font-mono text-[11px] text-zinc-500">Deslize →</span>
-        </div>
-        <div class="flex sm:grid sm:grid-cols-4 gap-3 overflow-x-auto no-scrollbar snap-x">
-          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
-            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80" alt="Mid Fade" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Mid Fade</span>
-          </div>
-          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
-            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=80" alt="Barboterapia" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Barba</span>
-          </div>
-          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
-            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=500&q=80" alt="Tesoura" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Tesoura</span>
-          </div>
-          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
-            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&q=80" alt="Visagismo" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Acabamento</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -439,18 +469,18 @@
   <section id="agendar" class="py-16 sm:py-24">
     <div class="max-w-3xl mx-auto px-5">
       <div class="text-center space-y-2 mb-8">
-        <span class="font-mono text-xs uppercase tracking-widest text-signal">Sem Login • Direto no WhatsApp</span>
-        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase text-white">
-          Agendar Horário
+        <span class="font-mono text-xs uppercase tracking-widest text-amber">Sem Login • Direto no WhatsApp</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-cream">
+          Reserve seu <span class="font-serif italic font-normal text-4xl sm:text-5xl text-gold">Horário</span>
         </h2>
       </div>
 
-      <form id="minimal-form" class="bg-surface p-6 sm:p-10 rounded-3xl border border-white/10 space-y-5">
+      <form id="minimal-form" class="bg-roast p-6 sm:p-10 rounded-3xl border border-cream/15 space-y-5 shadow-2xl">
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">01. Plano ou Serviço</label>
-            <select id="service-select" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm font-medium text-white focus:outline-none focus:border-signal">
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">01. Plano ou Serviço</label>
+            <select id="service-select" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm font-medium text-cream focus:outline-none focus:border-amber">
               <option>Assinatura: Corte + Barba Ilimitados (R$ 209/mês)</option>
               <option>Assinatura: Corte Ilimitado (R$ 139/mês)</option>
               <option>Assinatura: Barba Ilimitada (R$ 119/mês)</option>
@@ -462,8 +492,8 @@
           </div>
 
           <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">02. Profissional</label>
-            <select id="barber-select" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm font-medium text-white focus:outline-none focus:border-signal">
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">02. Profissional</label>
+            <select id="barber-select" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm font-medium text-cream focus:outline-none focus:border-amber">
               <option>Qualquer barbeiro disponível</option>
               <option>Kauã Mendes (Fade & Navalha)</option>
               <option>Lucas Ribeiro (Tesoura & Visagismo)</option>
@@ -474,55 +504,55 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">03. Data</label>
-            <input id="date-input" type="date" required class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:outline-none focus:border-signal [color-scheme:dark]" />
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">03. Data</label>
+            <input id="date-input" type="date" required class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amber [color-scheme:dark]" />
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">04. Horário</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">04. Horário</label>
             <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">10:00</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">14:00</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl bg-white text-void border border-white font-mono text-xs font-semibold">15:30</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">17:30</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">19:00</button>
+              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">10:00</button>
+              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">14:00</button>
+              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl bg-cream text-espresso border border-cream font-mono text-xs font-semibold">15:30</button>
+              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">17:30</button>
+              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">19:00</button>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">05. Seu Nome</label>
-            <input id="client-name" type="text" required placeholder="Ex: Gabriel Martins" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-signal" />
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">05. Seu Nome</label>
+            <input id="client-name" type="text" required placeholder="Ex: Gabriel Martins" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream placeholder-stone/50 focus:outline-none focus:border-amber" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">06. WhatsApp</label>
-            <input type="tel" required placeholder="(21) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-signal" />
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">06. WhatsApp</label>
+            <input type="tel" required placeholder="(21) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream placeholder-stone/50 focus:outline-none focus:border-amber" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-signal/25">
+        <button type="submit" class="w-full py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow">
           Confirmar Agendamento
         </button>
       </form>
     </div>
   </section>
 
-  <!-- FOOTER UNIFICADO -->
-  <footer class="border-t border-white/10 py-12 bg-surface/40 text-xs text-muted">
-    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+  <!-- FOOTER EDITORIAL -->
+  <footer class="border-t border-cream/10 py-12 bg-roast/60 text-xs text-stone">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div class="space-y-1">
-        <p class="text-white font-display font-bold uppercase text-sm">STUDIO K CLUB</p>
-        <p>Terça a Sábado • 09h às 20h • Nilópolis, RJ</p>
+        <p class="text-cream font-display font-bold uppercase text-sm">STUDIO K • BARBEARIA & CLUBE</p>
+        <p>Terça a Sábado • 09h às 20h • Av. Mirandela, 450 — Nilópolis, RJ</p>
       </div>
 
       <div class="flex flex-wrap gap-2.5">
-        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-void border border-white/15 hover:border-white text-white font-mono text-[11px]">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-signal"></i>
-          <span>Maps</span>
+        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-espresso border border-cream/15 hover:border-cream text-cream font-mono text-[11px]">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber"></i>
+          <span>Como Chegar</span>
         </a>
-        <a href="https://google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-void border border-signal/40 hover:border-signal text-white font-mono text-[11px]">
-          <i data-lucide="star" class="w-3.5 h-3.5 text-signal"></i>
+        <a href="https://google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-espresso border border-gold/40 hover:border-gold text-cream font-mono text-[11px]">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-gold"></i>
           <span>Avaliar & Ganhar Brinde</span>
         </a>
       </div>
@@ -533,4 +563,169 @@
     lucide.createIcons();
 
     // Fundo Interativo Net & Dots
-    const patterns = document.querySelectorAll('.dots
+    const patterns = document.querySelectorAll('.dots, .net');
+    let userMovedPointer = false;
+
+    window.addEventListener('pointermove', (e) => {
+      userMovedPointer = true;
+      patterns.forEach((pattern) => {
+        const rect = pattern.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        gsap.to(pattern, {
+          duration: 1.2,
+          ease: 'power4.out',
+          overwrite: true,
+          '--mask-x': `${x}%`,
+          '--mask-y': `${y}%`,
+        });
+      });
+    });
+
+    let angle = 0;
+    function ambientGlowLoop() {
+      if (!userMovedPointer) {
+        angle += 0.018;
+        const x = 50 + Math.cos(angle) * 28;
+        const y = 45 + Math.sin(angle * 0.8) * 22;
+        patterns.forEach((pattern) => {
+          pattern.style.setProperty('--mask-x', `${x}%`);
+          pattern.style.setProperty('--mask-y', `${y}%`);
+        });
+      }
+      requestAnimationFrame(ambientGlowLoop);
+    }
+    ambientGlowLoop();
+
+    // Abas do Clube de Assinatura
+    let activePlanKey = 'combo';
+    const plansData = {
+      combo: {
+        badge: 'Mais Assinado',
+        title: 'Corte + Barba Ilimitados',
+        price: 'R$ 209',
+        avulso: 'R$ 345',
+        saving: 'Você economiza <strong class="text-amber">R$ 136/mês</strong> (R$ 1.632/ano)',
+        perVisit: '~R$ 69 por visita',
+        optionText: 'Assinatura: Corte + Barba Ilimitados (R$ 209/mês)',
+        features: [
+          'Cortes ilimitados (Seg a Sáb)',
+          'Barboterapia com toalha quente',
+          'Prioridade na agenda Sex/Sáb',
+          '15% OFF em produtos da loja'
+        ]
+      },
+      corte: {
+        badge: 'Essencial',
+        title: 'Corte Ilimitado',
+        price: 'R$ 139',
+        avulso: 'R$ 210',
+        saving: 'Você economiza <strong class="text-amber">R$ 71/mês</strong> (R$ 852/ano)',
+        perVisit: '~R$ 46 por corte',
+        optionText: 'Assinatura: Corte Ilimitado (R$ 139/mês)',
+        features: [
+          'Cortes ilimitados (Seg a Sáb)',
+          'Pezinho e sobrancelha livres',
+          'Lavagem e finalização inclusas',
+          'Sem multa de cancelamento'
+        ]
+      },
+      barba: {
+        badge: 'Barba Sempre Feita',
+        title: 'Barba Ilimitada',
+        price: 'R$ 119',
+        avulso: 'R$ 180',
+        saving: 'Você economiza <strong class="text-amber">R$ 61/mês</strong> (R$ 732/ano)',
+        perVisit: '~R$ 39 por barba',
+        optionText: 'Assinatura: Barba Ilimitada (R$ 119/mês)',
+        features: [
+          'Barboterapia ilimitada (Seg a Sáb)',
+          'Toalha quente e óleos essenciais',
+          'Hidratação profunda dos fios',
+          'Sem multa de cancelamento'
+        ]
+      }
+    };
+
+    function switchPlan(key) {
+      activePlanKey = key;
+      document.querySelectorAll('.plan-tab').forEach(tab => {
+        tab.classList.remove('bg-amber', 'text-white');
+        tab.classList.add('text-stone');
+      });
+      const activeTab = document.getElementById('tab-' + key);
+      activeTab.classList.add('bg-amber', 'text-white');
+      activeTab.classList.remove('text-stone');
+
+      const data = plansData[key];
+      document.getElementById('plan-badge').textContent = data.badge;
+      document.getElementById('plan-title').textContent = data.title;
+      document.getElementById('plan-price').textContent = data.price;
+      document.getElementById('plan-avulso').textContent = data.avulso;
+      document.getElementById('plan-saving').innerHTML = data.saving;
+      document.getElementById('plan-per-visit').textContent = data.perVisit;
+
+      document.getElementById('plan-features').innerHTML = data.features.map(item => `
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber shrink-0"></i> ${item}</li>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function bookSelectedPlan() {
+      chooseService(plansData[activePlanKey].optionText);
+    }
+
+    // Agendamento
+    const dateInput = document.getElementById('date-input');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+    dateInput.min = today;
+
+    let selectedHour = '15:30';
+    function selectHour(btn) {
+      document.querySelectorAll('.hour-btn').forEach(el => {
+        el.classList.remove('bg-cream', 'text-espresso', 'border-cream');
+        el.classList.add('border-cream/15', 'text-cream/75');
+      });
+      btn.classList.add('bg-cream', 'text-espresso', 'border-cream');
+      btn.classList.remove('border-cream/15', 'text-cream/75');
+      selectedHour = btn.textContent;
+    }
+
+    function chooseService(serviceName) {
+      const select = document.getElementById('service-select');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text === serviceName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('minimal-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const service = document.getElementById('service-select').value;
+      const barber = document.getElementById('barber-select').value;
+      const clientName = document.getElementById('client-name').value;
+      const rawDate = dateInput.value.split('-').reverse().join('/');
+
+      this.innerHTML = `
+        <div class="py-8 text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
+            <i data-lucide="check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-cream">Tudo Certo, ${clientName}!</h3>
+          <p class="text-sm text-stone max-w-md mx-auto leading-relaxed">
+            Opção: <strong class="text-cream">${service}</strong><br/>
+            Profissional: <strong class="text-cream">${barber}</strong><br/>
+            Horário: <strong class="text-amber">${rawDate} às ${selectedHour}</strong>
+          </p>
+          <p class="text-xs font-mono text-stone pt-2">Comprovante enviado para o seu WhatsApp.</p>
+        </div>
+      `;
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

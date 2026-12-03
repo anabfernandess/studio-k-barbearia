@@ -17,7 +17,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- GSAP (para a animação fluida da malha e dos pontos) -->
+  <!-- GSAP (para animação da malha/pontos e contador suave) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
   <script>
@@ -196,8 +196,8 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-muted">
-        <a href="#planos" class="hover:text-white transition-colors">Planos</a>
         <a href="#calculadora" class="hover:text-white transition-colors">Simular Economia</a>
+        <a href="#planos" class="hover:text-white transition-colors">Planos</a>
         <a href="#avulsos" class="hover:text-white transition-colors">Tabela Avulsa</a>
         <a href="#agendar" class="hover:text-white transition-colors">Agendar</a>
       </nav>
@@ -246,7 +246,7 @@
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#planos" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-sm uppercase tracking-wider transition-all signal-glow">
-              <span>Ver Planos a partir de R$ 139</span>
+              <span>Ver Planos a partir de R$ 119</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
             <a href="#agendar" class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-void/70 backdrop-blur-sm border border-white/20 hover:border-white text-white font-semibold text-sm transition-all">
@@ -319,8 +319,8 @@
     </div>
   </section>
 
-  <!-- CALCULADORA INTERATIVA DE ECONOMIA -->
-  <section id="calculadora" class="py-24 border-b border-white/10 bg-surface/50">
+  <!-- CALCULADORA INTERATIVA DE ECONOMIA (BENTO + BARRAS ANIMADAS + BLOCOS TÁTEIS) -->
+  <section id="calculadora" class="py-24 border-b border-white/10 bg-surface/40">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-2xl mx-auto space-y-3">
         <span class="font-mono text-xs uppercase tracking-widest text-signal">Faça as Contas</span>
@@ -328,56 +328,114 @@
           Quanto você economiza sendo assinante?
         </h2>
         <p class="text-sm text-muted">
-          Arraste para selecionar quantas vezes por mês você costuma dar um tapa no visual.
+          Toque no seu ritual e na frequência para comparar o gasto avulso contra o passe ilimitado.
         </p>
       </div>
 
-      <div class="mt-12 rounded-3xl bg-void border border-white/15 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Card Bento Único sem borda dupla interna -->
+      <div class="mt-12 rounded-3xl bg-void border border-white/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         
-        <div class="lg:col-span-7 space-y-7">
+        <!-- Lado Esquerdo: Seletores Táteis -->
+        <div class="lg:col-span-7 p-7 sm:p-10 space-y-8">
+          
+          <!-- Passo 1: 3 Opções alinhadas aos 3 planos -->
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-3">1. O que você costuma fazer?</label>
-            <div class="grid grid-cols-2 gap-3">
-              <button type="button" id="calc-corte" onclick="setCalcType('corte')" class="calc-type-btn py-3.5 px-4 rounded-xl border border-white/15 text-xs font-mono font-bold uppercase text-zinc-300 hover:border-white transition-all">
-                Só Cabelo (R$ 70 avulso)
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">01. Seu Ritual</span>
+              <span class="font-mono text-[11px] text-zinc-500">Valor avulso por visita</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <button type="button" id="calc-corte" onclick="setCalcType('corte')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
+                <span class="block font-display font-bold text-sm sm:text-base text-white">Só Corte</span>
+                <span class="block font-mono text-[11px] text-muted mt-1">R$ 70 / vez</span>
               </button>
-              <button type="button" id="calc-combo" onclick="setCalcType('combo')" class="calc-type-btn py-3.5 px-4 rounded-xl border-2 border-signal bg-signal/15 text-xs font-mono font-bold uppercase text-white transition-all">
-                Cabelo + Barba (R$ 115 avulso)
+
+              <button type="button" id="calc-combo" onclick="setCalcType('combo')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border-2 border-signal bg-signal/10 text-left transition-all relative">
+                <span class="block font-display font-bold text-sm sm:text-base text-white">Corte + Barba</span>
+                <span class="block font-mono text-[11px] text-signal font-semibold mt-1">R$ 115 / vez</span>
+              </button>
+
+              <button type="button" id="calc-barba" onclick="setCalcType('barba')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
+                <span class="block font-display font-bold text-sm sm:text-base text-white">Só Barba</span>
+                <span class="block font-mono text-[11px] text-muted mt-1">R$ 60 / vez</span>
               </button>
             </div>
           </div>
 
+          <!-- Passo 2: 3 Blocos de Frequência (substitui o range nativo) -->
           <div>
-            <div class="flex justify-between items-center mb-3">
-              <span class="font-mono text-xs uppercase tracking-wider text-muted">2. Frequência mensal:</span>
-              <span id="freq-label" class="font-display font-bold text-xl text-signal">3x por mês (a cada 10 dias)</span>
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">02. Frequência no Mês</span>
+              <span id="visits-badge" class="font-mono text-[11px] text-signal font-semibold">36 visitas no ano</span>
             </div>
-            <input id="freq-slider" type="range" min="2" max="4" value="3" oninput="updateSavings()" class="w-full accent-signal cursor-pointer" />
-            <div class="flex justify-between font-mono text-[11px] text-muted mt-2">
-              <span>2x / mês (quinzenal)</span>
-              <span>3x / mês (a cada 10 dias)</span>
-              <span>4x / mês (toda semana)</span>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <button type="button" id="freq-2" onclick="setCalcFreq(2)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
+                <span class="block font-display font-bold text-lg sm:text-xl text-white">2x / mês</span>
+                <span class="block font-mono text-[11px] text-muted mt-0.5">Quinzenal</span>
+              </button>
+
+              <button type="button" id="freq-3" onclick="setCalcFreq(3)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border-2 border-signal bg-signal/10 text-left transition-all">
+                <span class="block font-display font-bold text-lg sm:text-xl text-white">3x / mês</span>
+                <span class="block font-mono text-[11px] text-signal font-semibold mt-0.5">A cada 10 dias</span>
+              </button>
+
+              <button type="button" id="freq-4" onclick="setCalcFreq(4)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
+                <span class="block font-display font-bold text-lg sm:text-xl text-white">4x / mês</span>
+                <span class="block font-mono text-[11px] text-muted mt-0.5">Toda semana</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Passo 3: Barras Comparativas Animadas -->
+          <div class="pt-2 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <span class="text-zinc-400">Gasto Avulso no Mês</span>
+                <span id="avulso-total" class="text-zinc-300 font-bold line-through">R$ 345</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+                <div id="bar-avulso" class="h-full rounded-full bg-zinc-500 transition-all duration-500" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <span class="text-white font-semibold">Clube Studio K (Ilimitado)</span>
+                <span id="clube-total" class="text-signal font-bold">R$ 209</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+                <div id="bar-clube" class="h-full rounded-full bg-signal transition-all duration-500" style="width: 45%;"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 rounded-2xl bg-surface border border-white/10 p-6 sm:p-7 space-y-4">
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-muted">Pagando avulso no mês:</span>
-            <span id="avulso-total" class="font-mono font-bold text-zinc-400 line-through">R$ 345</span>
+        <!-- Lado Direito: Resultado Destacado -->
+        <div class="lg:col-span-5 bg-surface/90 border-t lg:border-t-0 lg:border-l border-white/10 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-signal font-semibold">
+              <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+              <span>Economia Anual Garantida</span>
+            </span>
+            <div class="flex items-baseline gap-2 pt-1">
+              <span class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight" id="annual-savings">R$ 1.632</span>
+              <span class="font-mono text-xs text-muted">/ ano</span>
+            </div>
+            <p id="savings-insight" class="text-sm text-zinc-300 leading-relaxed pt-2">
+              Você economiza <strong class="text-white">R$ 136 por mês</strong> — é como ganhar mais de <strong class="text-signal">7 meses de cortes grátis</strong> no ano.
+            </p>
           </div>
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-white font-medium">No Clube Studio K (Ilimitado):</span>
-            <span id="clube-total" class="font-mono font-bold text-white text-lg">R$ 209</span>
+
+          <div class="space-y-3 pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-muted">
+              <span>Custo real por visita no clube:</span>
+              <span id="cost-per-visit" class="text-white font-bold">R$ 69,60 / visita</span>
+            </div>
+            <button onclick="selectPlanFromCalc()" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-signal/25 flex items-center justify-center gap-2">
+              <span>Garantir Essa Economia</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
           </div>
-          <div class="pt-4 border-t border-white/10 text-center space-y-1">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-signal">Sua Economia Anual</span>
-            <p id="annual-savings" class="font-display font-bold text-4xl text-white">R$ 1.632 / ano</p>
-            <p class="text-xs text-muted">É como ganhar mais de 7 meses de corte grátis.</p>
-          </div>
-          <button onclick="selectPlanFromCalc()" class="w-full py-3.5 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs uppercase tracking-wider transition-all">
-            Garantir Essa Economia
-          </button>
         </div>
 
       </div>
@@ -757,45 +815,105 @@
       vipCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
     });
 
-    // Calculadora de Economia
+    // Calculadora de Economia Interativa (Bento + Barras + Contador GSAP)
     let calcType = 'combo';
+    let calcFreq = 3;
+    let currentAnimatedAnnual = 1632;
+
+    const calcConfig = {
+      corte: { unit: 70, plan: 139, label: 'cortes' },
+      combo: { unit: 115, plan: 209, label: 'combos' },
+      barba: { unit: 60, plan: 119, label: 'barbas' }
+    };
+
     function setCalcType(type) {
       calcType = type;
       document.querySelectorAll('.calc-type-btn').forEach(btn => {
-        btn.classList.remove('border-2', 'border-signal', 'bg-signal/15', 'text-white');
-        btn.classList.add('border', 'border-white/15', 'text-zinc-300');
+        btn.classList.remove('border-2', 'border-signal', 'bg-signal/10');
+        btn.classList.add('border', 'border-white/15', 'bg-surface/40');
+        const sub = btn.querySelector('span:last-child');
+        sub.classList.remove('text-signal', 'font-semibold');
+        sub.classList.add('text-muted');
       });
+
       const active = document.getElementById('calc-' + type);
-      active.classList.add('border-2', 'border-signal', 'bg-signal/15', 'text-white');
-      active.classList.remove('border', 'border-white/15', 'text-zinc-300');
+      active.classList.add('border-2', 'border-signal', 'bg-signal/10');
+      active.classList.remove('border', 'border-white/15', 'bg-surface/40');
+      const activeSub = active.querySelector('span:last-child');
+      activeSub.classList.add('text-signal', 'font-semibold');
+      activeSub.classList.remove('text-muted');
+
+      updateSavings();
+    }
+
+    function setCalcFreq(freq) {
+      calcFreq = freq;
+      document.querySelectorAll('.freq-btn').forEach(btn => {
+        btn.classList.remove('border-2', 'border-signal', 'bg-signal/10');
+        btn.classList.add('border', 'border-white/15', 'bg-surface/40');
+        const sub = btn.querySelector('span:last-child');
+        sub.classList.remove('text-signal', 'font-semibold');
+        sub.classList.add('text-muted');
+      });
+
+      const active = document.getElementById('freq-' + freq);
+      active.classList.add('border-2', 'border-signal', 'bg-signal/10');
+      active.classList.remove('border', 'border-white/15', 'bg-surface/40');
+      const activeSub = active.querySelector('span:last-child');
+      activeSub.classList.add('text-signal', 'font-semibold');
+      activeSub.classList.remove('text-muted');
+
       updateSavings();
     }
 
     function updateSavings() {
-      const freq = parseInt(document.getElementById('freq-slider').value, 10);
-      const labels = {
-        2: '2x por mês (quinzenal)',
-        3: '3x por mês (a cada 10 dias)',
-        4: '4x por mês (toda semana)'
-      };
-      document.getElementById('freq-label').textContent = labels[freq];
+      const cfg = calcConfig[calcType];
+      const monthlyAvulso = cfg.unit * calcFreq;
+      const monthlyPlan = cfg.plan;
+      const monthlyDiff = monthlyAvulso - monthlyPlan;
+      const yearlySavings = monthlyDiff * 12;
+      const freeMonths = Math.floor(yearlySavings / monthlyPlan);
+      const perVisit = (monthlyPlan / calcFreq).toFixed(2).replace('.', ',');
 
-      const unitPrice = calcType === 'combo' ? 115 : 70;
-      const planPrice = calcType === 'combo' ? 209 : 139;
-
-      const monthlyAvulso = unitPrice * freq;
-      const yearlySavings = (monthlyAvulso - planPrice) * 12;
-
+      document.getElementById('visits-badge').textContent = `${calcFreq * 12} visitas no ano`;
       document.getElementById('avulso-total').textContent = `R$ ${monthlyAvulso}`;
-      document.getElementById('clube-total').textContent = `R$ ${planPrice}`;
-      document.getElementById('annual-savings').textContent = `R$ ${yearlySavings.toLocaleString('pt-BR')} / ano`;
+      document.getElementById('clube-total').textContent = `R$ ${monthlyPlan}`;
+      document.getElementById('cost-per-visit').textContent = `R$ ${perVisit} / visita`;
+
+      // Atualiza largura proporcional das barras (teto R$ 460 = 100%)
+      const avulsoPct = Math.min(100, Math.round((monthlyAvulso / 460) * 100));
+      const clubePct = Math.min(100, Math.round((monthlyPlan / 460) * 100));
+      document.getElementById('bar-avulso').style.width = `${avulsoPct}%`;
+      document.getElementById('bar-clube').style.width = `${clubePct}%`;
+
+      // Insight dinâmico
+      document.getElementById('savings-insight').innerHTML = `
+        Você economiza <strong class="text-white">R$ ${monthlyDiff} por mês</strong> — é como ganhar mais de <strong class="text-signal">${freeMonths} ${freeMonths === 1 ? 'mês' : 'meses'} de ${cfg.label} grátis</strong> no ano.
+      `;
+
+      // Animação suave do valor anual
+      const counter = { val: currentAnimatedAnnual };
+      gsap.to(counter, {
+        val: yearlySavings,
+        duration: 0.45,
+        ease: 'power2.out',
+        onUpdate: () => {
+          const rounded = Math.round(counter.val);
+          document.getElementById('annual-savings').textContent = `R$ ${rounded.toLocaleString('pt-BR')}`;
+        },
+        onComplete: () => {
+          currentAnimatedAnnual = yearlySavings;
+        }
+      });
     }
 
     function selectPlanFromCalc() {
-      const planName = calcType === 'combo'
-        ? 'Assinatura: Plano Corte + Barba Ilimitados (R$ 209/mês)'
-        : 'Assinatura: Plano Corte Ilimitado (R$ 139/mês)';
-      chooseService(planName);
+      const planMap = {
+        combo: 'Assinatura: Plano Corte + Barba Ilimitados (R$ 209/mês)',
+        corte: 'Assinatura: Plano Corte Ilimitado (R$ 139/mês)',
+        barba: 'Assinatura: Plano Barba Ilimitada (R$ 119/mês)'
+      };
+      chooseService(planMap[calcType]);
     }
 
     // Data padrão e seleção de horário

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STUDIO K — Barbearia por Assinatura & Visagismo</title>
-  <meta name="description" content="Cabelo e barba sempre na régua por um valor fixo mensal. Cortes ilimitados, prioridade na agenda e zero fila de espera." />
+  <meta name="description" content="Cabelo e barba sempre na régua por um valor fixo mensal. Agende sem login direto pelo WhatsApp." />
 
   <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- GSAP (para animação da malha/pontos e contador suave) -->
+  <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
   <script>
@@ -32,7 +32,7 @@
           colors: {
             void: '#070707',
             surface: '#111111',
-            panel: '#181818',
+            panel: '#161616',
             paper: '#F5F5F3',
             muted: '#8E8E93',
             signal: '#FF3B00',
@@ -44,7 +44,7 @@
   </script>
 
   <style>
-    /* Efeito de Granulação Sutil */
+    /* Granulação sutil */
     .noise-overlay {
       position: fixed;
       inset: -50%;
@@ -52,7 +52,7 @@
       height: 200%;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.028;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
       animation: noiseShift 0.4s steps(4) infinite;
     }
@@ -65,153 +65,127 @@
       100% { transform: translate(2%, 2%); }
     }
 
-    /* Efeito Interativo Net & Dots (Hero Background) */
+    /* Fundo Interativo Net & Dots */
     .hero-pattern-wrap {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
-      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
     }
 
     .dots {
-      --mask-size: 20vw;
+      --mask-size: 22vw;
       --mask-x: 28%;
       --mask-y: 45%;
-      --dots-base-color: rgba(255, 255, 255, 0.12);
-      --dots-glow-color: rgba(255, 59, 0, 0.9);
-      --dots-size: 36px;
-
+      --dots-base-color: rgba(255, 255, 255, 0.11);
+      --dots-glow-color: rgba(255, 59, 0, 0.85);
+      --dots-size: 34px;
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       clip-path: inset(0% 50% 0% 0%);
     }
 
     @media (max-width: 768px) {
       .dots {
-        --mask-size: 38vw;
-        --dots-size: 28px;
+        --mask-size: 42vw;
+        --dots-size: 26px;
         clip-path: inset(0% 0% 50% 0%);
       }
     }
 
-    .dots > div {
-      position: absolute;
-      inset: 0;
-    }
-
+    .dots > div { position: absolute; inset: 0; }
     .dots-base {
       background: radial-gradient(circle at center, var(--dots-base-color) 1.2px, transparent 1.2px);
       background-size: var(--dots-size) var(--dots-size);
     }
-
     .dots-glow {
       background: radial-gradient(circle at center, var(--dots-glow-color) 2.2px, transparent 2.2px);
       background-size: var(--dots-size) var(--dots-size);
       mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
       -webkit-mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
-      mask-size: 100% 100%;
     }
 
     .net {
-      --mask-size: 24vw;
+      --mask-size: 25vw;
       --mask-x: 72%;
       --mask-y: 45%;
-      --net-base-color: rgba(255, 255, 255, 0.045);
-      --net-glow-color: rgba(255, 59, 0, 0.35);
-      --net-size: 36px;
-
+      --net-base-color: rgba(255, 255, 255, 0.04);
+      --net-glow-color: rgba(255, 59, 0, 0.32);
+      --net-size: 34px;
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       clip-path: inset(0% 0% 0% 50%);
     }
 
     @media (max-width: 768px) {
       .net {
-        --mask-size: 46vw;
-        --net-size: 28px;
+        --mask-size: 48vw;
+        --net-size: 26px;
         clip-path: inset(50% 0% 0% 0%);
       }
     }
 
-    .net > div {
-      position: absolute;
-      inset: 0;
-    }
-
+    .net > div { position: absolute; inset: 0; }
     .net-base {
       background:
         repeating-linear-gradient(to right, transparent, transparent var(--net-size), var(--net-base-color) var(--net-size), var(--net-base-color) calc(var(--net-size) + 1px)),
         repeating-linear-gradient(to bottom, transparent, transparent var(--net-size), var(--net-base-color) var(--net-size), var(--net-base-color) calc(var(--net-size) + 1px));
     }
-
     .net-glow {
       background:
         repeating-linear-gradient(to right, transparent, transparent var(--net-size), var(--net-glow-color) var(--net-size), var(--net-glow-color) calc(var(--net-size) + 1px)),
         repeating-linear-gradient(to bottom, transparent, transparent var(--net-size), var(--net-glow-color) var(--net-size), var(--net-glow-color) calc(var(--net-size) + 1px));
       mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
       -webkit-mask-image: radial-gradient(circle at var(--mask-x) var(--mask-y), black 0vw, transparent var(--mask-size));
-      mask-size: 100% 100%;
     }
 
-    /* Brilho sutil para destaques de assinatura */
     .signal-glow {
-      box-shadow: 0 0 45px -12px rgba(255, 59, 0, 0.35);
+      box-shadow: 0 0 40px -12px rgba(255, 59, 0, 0.35);
     }
 
-    /* Cartão VIP Metálico */
     .vip-card {
       background: linear-gradient(135deg, #1a1a1a 0%, #0b0b0b 55%, #1f1410 100%);
       transition: transform 0.2s ease-out;
       transform-style: preserve-3d;
     }
+
+    /* Esconder barra de rolagem do carrossel mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-void text-paper antialiased selection:bg-signal selection:text-white overflow-x-hidden">
 
-  <!-- CAMADA DE GRANULAÇÃO SUTIL -->
   <div class="noise-overlay" aria-hidden="true"></div>
 
-  <!-- TOP BAR DE ESCASSEZ -->
-  <div class="relative z-50 bg-surface border-b border-white/10 py-2.5 px-4 text-center">
-    <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-300 flex items-center justify-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-signal animate-ping"></span>
-      <span>Clube de Assinatura • <strong class="text-white">92% das vagas de Dezembro preenchidas</strong> (restam 4 vagas)</span>
-    </p>
-  </div>
-
-  <!-- NAVBAR MINIMALISTA -->
-  <header class="sticky top-0 z-50 bg-void/80 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
+  <!-- NAVBAR LIMPA E COMPACTA -->
+  <header class="sticky top-0 z-50 bg-void/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-5 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
-        <span class="font-display font-bold text-xl tracking-tight uppercase text-white">STUDIO K</span>
-        <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-zinc-300">CLUB</span>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight uppercase text-white">STUDIO K</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-zinc-300">CLUB</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-muted">
-        <a href="#calculadora" class="hover:text-white transition-colors">Simular Economia</a>
-        <a href="#planos" class="hover:text-white transition-colors">Planos</a>
-        <a href="#avulsos" class="hover:text-white transition-colors">Tabela Avulsa</a>
+        <a href="#clube" class="hover:text-white transition-colors">Assinatura</a>
+        <a href="#avulsos" class="hover:text-white transition-colors">Avulsos</a>
         <a href="#agendar" class="hover:text-white transition-colors">Agendar</a>
       </nav>
 
-      <a href="#planos" class="px-5 py-2.5 rounded-full bg-signal hover:bg-signalHover text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-lg shadow-signal/20">
-        Assinar Agora
+      <a href="#agendar" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-signal hover:bg-signalHover text-white text-xs font-semibold uppercase tracking-wider transition-all">
+        Agendar
       </a>
     </div>
   </header>
 
-  <!-- HERO SECTION COM MALHA & PONTOS INTERATIVOS -->
-  <section id="hero-section" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-white/10 overflow-hidden">
+  <!-- HERO SECTION ENXUTA (FOCO DIRETO NA AÇÃO) -->
+  <section class="relative pt-10 pb-14 sm:pt-20 sm:pb-24 border-b border-white/10 overflow-hidden">
     
-    <!-- Efeito de Fundo Net & Dots -->
+    <!-- Fundo Net & Dots -->
     <div class="hero-pattern-wrap" aria-hidden="true">
       <div class="net">
         <div class="net-base"></div>
@@ -223,56 +197,53 @@
       </div>
     </div>
 
-    <!-- Luz ambiente sutil -->
-    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-signal/10 blur-[130px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="relative z-10 max-w-5xl mx-auto px-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
-        <!-- Coluna Esquerda: Proposta de Assinatura -->
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-signal/40 bg-void/80 backdrop-blur-sm text-xs font-medium text-signal">
-            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold">Barbearia por Assinatura</span>
+        <!-- Conteúdo Principal -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-signal/40 bg-void/80 backdrop-blur-sm text-[11px] font-mono uppercase tracking-wider text-signal">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal animate-ping"></span>
+            <span>Clube de Assinatura • 4 vagas restantes</span>
           </div>
 
-          <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-[74px] tracking-tighter leading-[0.96] uppercase text-white">
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] tracking-tighter leading-[0.98] uppercase text-white">
             Sempre na <span class="text-signal">régua</span>, o mês inteiro.
           </h1>
 
-          <p class="text-base sm:text-lg text-zinc-300 max-w-lg leading-relaxed">
-            Corte o cabelo e faça a barba quantas vezes quiser por um valor fixo mensal. Sem surpresas na hora de pagar, sem fidelidade e com prioridade na agenda.
+          <p class="text-sm sm:text-lg text-zinc-300 max-w-md leading-relaxed">
+            Cortes e barba ilimitados por um valor fixo mensal, sem fidelidade. Prefere pagar por visita? Agende avulso em 15 segundos.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#planos" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-sm uppercase tracking-wider transition-all signal-glow">
-              <span>Ver Planos a partir de R$ 119</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <!-- Botões de Ação Direta -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#clube" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all signal-glow">
+              <span>Conhecer Planos (R$ 119+)</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
-            <a href="#agendar" class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-void/70 backdrop-blur-sm border border-white/20 hover:border-white text-white font-semibold text-sm transition-all">
-              Agendar Corte Avulso
+            <a href="#agendar" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-void/80 backdrop-blur-sm border border-white/20 hover:border-white text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
+              <span>Agendar Horário</span>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-md">
-            <div>
-              <p class="font-display font-bold text-2xl text-white">Ilimitado</p>
-              <p class="text-[11px] font-mono text-muted uppercase">Cortes no mês</p>
+          <!-- Selo compacto exclusivo no Mobile (substitui o cartão gigante) -->
+          <div class="lg:hidden flex items-center justify-between p-4 rounded-2xl bg-surface/90 border border-white/10 backdrop-blur-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-signal/15 text-signal flex items-center justify-center shrink-0">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-white uppercase">Member Pass Ilimitado</p>
+                <p class="font-mono text-[11px] text-muted">Prioridade Sex/Sáb • Sem multa</p>
+              </div>
             </div>
-            <div>
-              <p class="font-display font-bold text-2xl text-white">R$ 0</p>
-              <p class="text-[11px] font-mono text-muted uppercase">Multa de saída</p>
-            </div>
-            <div>
-              <p class="font-display font-bold text-2xl text-signal">VIP</p>
-              <p class="text-[11px] font-mono text-muted uppercase">Prioridade Sex/Sáb</p>
-            </div>
+            <span class="font-mono text-xs text-signal font-bold">4.9 ★</span>
           </div>
         </div>
 
-        <!-- Coluna Direita: Cartão VIP Interativo -->
-        <div class="lg:col-span-5 flex flex-col items-center">
-          <div id="vip-card" class="vip-card w-full max-w-md rounded-3xl p-7 sm:p-8 border border-white/15 shadow-2xl relative overflow-hidden">
+        <!-- Cartão VIP 3D apenas no Desktop (lg:block) para não poluir o Mobile -->
+        <div class="hidden lg:flex lg:col-span-5 flex-col items-center">
+          <div id="vip-card" class="vip-card w-full max-w-md rounded-3xl p-8 border border-white/15 shadow-2xl relative overflow-hidden">
             <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-signal/25 blur-2xl pointer-events-none"></div>
 
             <div class="flex items-center justify-between">
@@ -285,9 +256,9 @@
               </span>
             </div>
 
-            <div class="my-10 space-y-2">
+            <div class="my-9 space-y-2">
               <p class="font-mono text-xs uppercase tracking-widest text-muted">Acesso Total • Clube Mensal</p>
-              <p class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+              <p class="font-display font-bold text-3xl text-white tracking-tight">
                 CORTE + BARBA <br/>ILIMITADOS
               </p>
             </div>
@@ -302,383 +273,187 @@
                 <span class="font-mono text-zinc-400">INCLUSO</span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-signal"></i> Desconto em pomadas e óleos</span>
+                <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-signal"></i> Desconto em produtos</span>
                 <span class="font-mono text-signal font-bold">15% OFF</span>
               </div>
             </div>
-
-            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-muted">
-              <span>VALIDADE: MENSAL RECORRENTE</span>
-              <span class="text-white">4.9 ★ GOOGLE</span>
-            </div>
           </div>
-          <p class="font-mono text-[11px] text-muted mt-3">Passe o cursor sobre a tela • Passe digital imediato</p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- CALCULADORA INTERATIVA DE ECONOMIA (BENTO + BARRAS ANIMADAS + BLOCOS TÁTEIS) -->
-  <section id="calculadora" class="py-24 border-b border-white/10 bg-surface/40">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="font-mono text-xs uppercase tracking-widest text-signal">Faça as Contas</span>
+  <!-- SEÇÃO UNIFICADA: PLANOS + ECONOMIA EM ABAS (ZERO POLUIÇÃO VISUAL) -->
+  <section id="clube" class="py-16 sm:py-24 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center space-y-2 mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-signal">Assinatura Mensal</span>
         <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase text-white">
-          Quanto você economiza sendo assinante?
+          Escolha seu Passe
         </h2>
-        <p class="text-sm text-muted">
-          Toque no seu ritual e na frequência para comparar o gasto avulso contra o passe ilimitado.
-        </p>
+        <p class="text-xs sm:text-sm text-muted">Toque no plano para ver quanto você economiza no mês.</p>
       </div>
 
-      <!-- Card Bento Único sem borda dupla interna -->
-      <div class="mt-12 rounded-3xl bg-void border border-white/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        
-        <!-- Lado Esquerdo: Seletores Táteis -->
-        <div class="lg:col-span-7 p-7 sm:p-10 space-y-8">
-          
-          <!-- Passo 1: 3 Opções alinhadas aos 3 planos -->
+      <!-- Seletor em Abas Compactas -->
+      <div class="grid grid-cols-3 p-1.5 rounded-2xl bg-surface border border-white/10 mb-6">
+        <button type="button" id="tab-combo" onclick="switchPlan('combo')" class="plan-tab py-3 px-2 rounded-xl bg-signal text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+          Corte + Barba
+        </button>
+        <button type="button" id="tab-corte" onclick="switchPlan('corte')" class="plan-tab py-3 px-2 rounded-xl text-zinc-400 hover:text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+          Só Corte
+        </button>
+        <button type="button" id="tab-barba" onclick="switchPlan('barba')" class="plan-tab py-3 px-2 rounded-xl text-zinc-400 hover:text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
+          Só Barba
+        </button>
+      </div>
+
+      <!-- Card Único Dinâmico -->
+      <div class="rounded-3xl bg-surface border border-white/15 p-6 sm:p-10 space-y-7 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="font-mono text-xs uppercase tracking-wider text-muted">01. Seu Ritual</span>
-              <span class="font-mono text-[11px] text-zinc-500">Valor avulso por visita</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-              <button type="button" id="calc-corte" onclick="setCalcType('corte')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
-                <span class="block font-display font-bold text-sm sm:text-base text-white">Só Corte</span>
-                <span class="block font-mono text-[11px] text-muted mt-1">R$ 70 / vez</span>
-              </button>
-
-              <button type="button" id="calc-combo" onclick="setCalcType('combo')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border-2 border-signal bg-signal/10 text-left transition-all relative">
-                <span class="block font-display font-bold text-sm sm:text-base text-white">Corte + Barba</span>
-                <span class="block font-mono text-[11px] text-signal font-semibold mt-1">R$ 115 / vez</span>
-              </button>
-
-              <button type="button" id="calc-barba" onclick="setCalcType('barba')" class="calc-type-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
-                <span class="block font-display font-bold text-sm sm:text-base text-white">Só Barba</span>
-                <span class="block font-mono text-[11px] text-muted mt-1">R$ 60 / vez</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Passo 2: 3 Blocos de Frequência (substitui o range nativo) -->
-          <div>
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="font-mono text-xs uppercase tracking-wider text-muted">02. Frequência no Mês</span>
-              <span id="visits-badge" class="font-mono text-[11px] text-signal font-semibold">36 visitas no ano</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-              <button type="button" id="freq-2" onclick="setCalcFreq(2)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
-                <span class="block font-display font-bold text-lg sm:text-xl text-white">2x / mês</span>
-                <span class="block font-mono text-[11px] text-muted mt-0.5">Quinzenal</span>
-              </button>
-
-              <button type="button" id="freq-3" onclick="setCalcFreq(3)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border-2 border-signal bg-signal/10 text-left transition-all">
-                <span class="block font-display font-bold text-lg sm:text-xl text-white">3x / mês</span>
-                <span class="block font-mono text-[11px] text-signal font-semibold mt-0.5">A cada 10 dias</span>
-              </button>
-
-              <button type="button" id="freq-4" onclick="setCalcFreq(4)" class="freq-btn p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-surface/40 text-left hover:border-white/40 transition-all">
-                <span class="block font-display font-bold text-lg sm:text-xl text-white">4x / mês</span>
-                <span class="block font-mono text-[11px] text-muted mt-0.5">Toda semana</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Passo 3: Barras Comparativas Animadas -->
-          <div class="pt-2 space-y-4">
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-zinc-400">Gasto Avulso no Mês</span>
-                <span id="avulso-total" class="text-zinc-300 font-bold line-through">R$ 345</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
-                <div id="bar-avulso" class="h-full rounded-full bg-zinc-500 transition-all duration-500" style="width: 75%;"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-white font-semibold">Clube Studio K (Ilimitado)</span>
-                <span id="clube-total" class="text-signal font-bold">R$ 209</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
-                <div id="bar-clube" class="h-full rounded-full bg-signal transition-all duration-500" style="width: 45%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lado Direito: Resultado Destacado -->
-        <div class="lg:col-span-5 bg-surface/90 border-t lg:border-t-0 lg:border-l border-white/10 p-7 sm:p-10 flex flex-col justify-between space-y-6">
-          <div class="space-y-2">
-            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-signal font-semibold">
-              <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
-              <span>Economia Anual Garantida</span>
+            <span id="plan-badge" class="inline-block font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-signal/15 text-signal font-bold mb-2">
+              Mais Assinado
             </span>
-            <div class="flex items-baseline gap-2 pt-1">
-              <span class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight" id="annual-savings">R$ 1.632</span>
-              <span class="font-mono text-xs text-muted">/ ano</span>
-            </div>
-            <p id="savings-insight" class="text-sm text-zinc-300 leading-relaxed pt-2">
-              Você economiza <strong class="text-white">R$ 136 por mês</strong> — é como ganhar mais de <strong class="text-signal">7 meses de cortes grátis</strong> no ano.
-            </p>
+            <h3 id="plan-title" class="font-display font-bold text-2xl sm:text-3xl uppercase text-white">
+              Corte + Barba Ilimitados
+            </h3>
           </div>
-
-          <div class="space-y-3 pt-4 border-t border-white/10">
-            <div class="flex items-center justify-between text-xs font-mono text-muted">
-              <span>Custo real por visita no clube:</span>
-              <span id="cost-per-visit" class="text-white font-bold">R$ 69,60 / visita</span>
-            </div>
-            <button onclick="selectPlanFromCalc()" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-signal/25 flex items-center justify-center gap-2">
-              <span>Garantir Essa Economia</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PLANOS DE ASSINATURA -->
-  <section id="planos" class="py-24 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-signal">Escolha seu Passe</span>
-          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase text-white mt-2">
-            Planos do Clube
-          </h2>
-        </div>
-        <p class="text-sm text-muted max-w-md">
-          Cobrança recorrente no cartão sem comprometer seu limite. Cancele quando quiser com 1 clique.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        
-        <!-- Plano 1 -->
-        <div class="rounded-3xl bg-surface border border-white/10 p-8 flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Essencial</span>
-            <h3 class="font-display font-bold text-2xl uppercase text-white mt-1">Corte Ilimitado</h3>
-            <p class="text-xs text-muted mt-2">Ideal para manter o degradê ou corte social sempre alinhado.</p>
-
-            <div class="my-7 pb-7 border-b border-white/10">
-              <span class="font-display font-bold text-5xl text-white">R$ 139</span>
+          <div class="sm:text-right">
+            <div class="flex items-baseline sm:justify-end gap-1">
+              <span id="plan-price" class="font-display font-bold text-4xl sm:text-5xl text-white">R$ 209</span>
               <span class="font-mono text-xs text-muted">/mês</span>
             </div>
-
-            <ul class="space-y-3.5 text-sm text-zinc-300">
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Cortes ilimitados (Seg a Sáb)</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Pezinho e sobrancelha inclusos</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Lavagem e finalização</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Sem taxa de adesão ou fidelidade</li>
-            </ul>
+            <p class="font-mono text-[11px] text-zinc-400 mt-1">Sem fidelidade • Cancele quando quiser</p>
           </div>
-
-          <button onclick="chooseService('Assinatura: Plano Corte Ilimitado (R$ 139/mês)')" class="mt-8 w-full py-4 rounded-full border border-white/20 hover:border-white hover:bg-white hover:text-void text-white font-semibold text-xs uppercase tracking-wider transition-all">
-            Assinar Corte Ilimitado
-          </button>
         </div>
 
-        <!-- Plano 2 (Destaque) -->
-        <div class="rounded-3xl bg-panel border-2 border-signal p-8 flex flex-col justify-between relative signal-glow">
-          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-signal text-white font-mono text-[10px] font-bold uppercase tracking-widest">
-            Mais Assinado • Vagas Limitadas
+        <!-- Comparativo Integrado (Economia em 1 linha) -->
+        <div class="rounded-2xl bg-void border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-xs text-muted">Indo 3x no mês no avulso: <span id="plan-avulso" class="line-through text-zinc-400 font-mono">R$ 345</span></p>
+            <p id="plan-saving" class="text-sm font-medium text-white">Você economiza <strong class="text-signal">R$ 136/mês</strong> (R$ 1.632/ano)</p>
           </div>
+          <span id="plan-per-visit" class="self-start sm:self-center font-mono text-[11px] px-3 py-1.5 rounded-lg bg-white/5 text-zinc-300">
+            ~R$ 69 por visita
+          </span>
+        </div>
 
+        <!-- Benefícios Enxutos -->
+        <ul id="plan-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-300">
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Cortes ilimitados (Seg a Sáb)</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Barboterapia com toalha quente</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Prioridade na agenda Sex/Sáb</li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> 15% OFF em produtos da loja</li>
+        </ul>
+
+        <button type="button" onclick="bookSelectedPlan()" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all signal-glow flex items-center justify-center gap-2">
+          <span>Assinar e Marcar 1º Horário</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA AVULSA COMPACTA + GALERIA HORIZONTAL -->
+  <section id="avulsos" class="py-16 sm:py-24 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-5 space-y-14">
+      
+      <!-- Lista Avulsa Direta -->
+      <div>
+        <div class="flex items-end justify-between gap-4 pb-5 border-b border-white/15">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-signal">Completo</span>
-            <h3 class="font-display font-bold text-2xl uppercase text-white mt-1">Corte + Barba Ilimitados</h3>
-            <p class="text-xs text-muted mt-2">O pacote definitivo para quem não abre mão de estar impecável toda semana.</p>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Sem Assinatura</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight uppercase text-white mt-1">
+              Serviços Avulsos
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] text-signal">Toque para agendar ↓</span>
+        </div>
 
-            <div class="my-7 pb-7 border-b border-white/10">
-              <span class="font-display font-bold text-5xl text-white">R$ 209</span>
-              <span class="font-mono text-xs text-muted">/mês</span>
+        <div class="divide-y divide-white/10">
+          <button type="button" onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="w-full py-4 flex items-center justify-between text-left group">
+            <div>
+              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Combo Corte + Barboterapia</p>
+              <p class="text-xs text-muted">75 min • Inclui toalha quente e sobrancelha</p>
             </div>
-
-            <ul class="space-y-3.5 text-sm text-white">
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> <strong>Cortes ilimitados</strong> (Seg a Sáb)</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> <strong>Barboterapia ilimitada</strong> com toalha quente</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Prioridade na agenda de Sexta e Sábado</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> 15% OFF em qualquer produto da loja</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> 1 bebida cortesia por visita</li>
-            </ul>
-          </div>
-
-          <button onclick="chooseService('Assinatura: Plano Corte + Barba Ilimitados (R$ 209/mês)')" class="mt-8 w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-signal/25">
-            Quero o Plano Completo
+            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 115</span>
           </button>
-        </div>
 
-        <!-- Plano 3 -->
-        <div class="rounded-3xl bg-surface border border-white/10 p-8 flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Barba</span>
-            <h3 class="font-display font-bold text-2xl uppercase text-white mt-1">Barba Ilimitada</h3>
-            <p class="text-xs text-muted mt-2">Para quem cultiva barba cheia e precisa de alinhamento semanal.</p>
-
-            <div class="my-7 pb-7 border-b border-white/10">
-              <span class="font-display font-bold text-5xl text-white">R$ 119</span>
-              <span class="font-mono text-xs text-muted">/mês</span>
+          <button type="button" onclick="chooseService('Avulso: Degradê Navalhado (Fade) — R$ 70')" class="w-full py-4 flex items-center justify-between text-left group">
+            <div>
+              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Degradê Navalhado (Fade)</p>
+              <p class="text-xs text-muted">45 min • Lavagem e finalização</p>
             </div>
+            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 70</span>
+          </button>
 
-            <ul class="space-y-3.5 text-sm text-zinc-300">
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Barboterapia ilimitada (Seg a Sáb)</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Toalha quente e óleos essenciais</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Hidratação profunda dos fios</li>
-              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-signal shrink-0"></i> Sem taxa de adesão ou fidelidade</li>
-            </ul>
-          </div>
+          <button type="button" onclick="chooseService('Avulso: Corte Social na Tesoura — R$ 75')" class="w-full py-4 flex items-center justify-between text-left group">
+            <div>
+              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Corte Social na Tesoura</p>
+              <p class="text-xs text-muted">50 min • Visagismo e caimento natural</p>
+            </div>
+            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 75</span>
+          </button>
 
-          <button onclick="chooseService('Assinatura: Plano Barba Ilimitada (R$ 119/mês)')" class="mt-8 w-full py-4 rounded-full border border-white/20 hover:border-white hover:bg-white hover:text-void text-white font-semibold text-xs uppercase tracking-wider transition-all">
-            Assinar Barba Ilimitada
+          <button type="button" onclick="chooseService('Avulso: Barboterapia Tradicional — R$ 60')" class="w-full py-4 flex items-center justify-between text-left group">
+            <div>
+              <p class="font-display font-bold text-base sm:text-lg text-white group-hover:text-signal transition-colors">Barboterapia Tradicional</p>
+              <p class="text-xs text-muted">35 min • Óleos essenciais e esfoliação</p>
+            </div>
+            <span class="font-mono font-bold text-base sm:text-lg text-white ml-4">R$ 60</span>
           </button>
         </div>
-
       </div>
 
-      <!-- COMPARATIVO RÁPIDO -->
-      <div class="mt-16 rounded-2xl bg-surface border border-white/10 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="space-y-3">
-          <p class="font-mono text-xs uppercase tracking-wider text-muted">Cliente Avulso</p>
-          <ul class="space-y-2 text-sm text-zinc-400">
-            <li>✕ Paga R$ 115 toda vez que faz corte e barba</li>
-            <li>✕ Evita ir toda semana para não gastar demais</li>
-            <li>✕ Disputa os últimos horários de sexta-feira</li>
-          </ul>
+      <!-- Galeria Compacta (Carrossel horizontal no celular, grid 4 colunas no desktop) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">Resultados Reais</span>
+          <span class="sm:hidden font-mono text-[11px] text-zinc-500">Deslize →</span>
         </div>
-        <div class="space-y-3 md:border-l md:border-white/10 md:pl-8">
-          <p class="font-mono text-xs uppercase tracking-wider text-signal font-bold">Membro Studio K Club</p>
-          <ul class="space-y-2 text-sm text-white">
-            <li>✓ Vai toda semana mantendo o corte sempre novo</li>
-            <li>✓ Não tira a carteira do bolso no fim do atendimento</li>
-            <li>✓ Reserva antecipada garantida direto no WhatsApp</li>
-          </ul>
+        <div class="flex sm:grid sm:grid-cols-4 gap-3 overflow-x-auto no-scrollbar snap-x">
+          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80" alt="Mid Fade" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Mid Fade</span>
+          </div>
+          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=80" alt="Barboterapia" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Barba</span>
+          </div>
+          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=500&q=80" alt="Tesoura" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Tesoura</span>
+          </div>
+          <div class="w-40 sm:w-auto shrink-0 snap-start rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10 relative">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&q=80" alt="Visagismo" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-void/85 text-[10px] font-mono text-white">Acabamento</span>
+          </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- GALERIA DE CORTES -->
-  <section class="py-20 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex items-end justify-between mb-10">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-signal">Padrão de Entrega</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-white mt-1">Resultados Reais</h2>
-        </div>
-        <a href="#agendar" class="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase text-zinc-300 hover:text-signal transition-colors">
-          <span>Agendar meu horário</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10">
-          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Mid Fade Navalhado" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-void/85 backdrop-blur text-[11px] font-mono text-white">Mid Fade</div>
-        </div>
-        <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10">
-          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Barboterapia e Alinhamento" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-void/85 backdrop-blur text-[11px] font-mono text-white">Barboterapia</div>
-        </div>
-        <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10">
-          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" alt="Corte Clássico Tesoura" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-void/85 backdrop-blur text-[11px] font-mono text-white">Social Tesoura</div>
-        </div>
-        <div class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-surface border border-white/10">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Acabamento e Visagismo" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
-          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-void/85 backdrop-blur text-[11px] font-mono text-white">Visagismo</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TABELA AVULSA -->
-  <section id="avulsos" class="py-24 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/15">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">Atendimento Avulso</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase text-white mt-2">
-            Prefere pagar por visita?
-          </h2>
-        </div>
-        <p class="text-xs font-mono text-signal">Clique em um serviço para agendar avulso ↓</p>
-      </div>
-
-      <div class="divide-y divide-white/10 border-b border-white/10">
-        <div onclick="chooseService('Avulso: Degradê Navalhado (Fade) — R$ 70')" class="group py-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface px-4 -mx-4 rounded-xl transition-colors">
-          <div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-signal transition-colors">Degradê Navalhado (Fade) + Lavagem</h3>
-            <p class="text-xs text-muted mt-0.5">45 min • Acabamento na navalha e finalização</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <span class="font-display font-bold text-xl text-white">R$ 70</span>
-            <i data-lucide="plus" class="w-4 h-4 text-muted group-hover:text-signal"></i>
-          </div>
-        </div>
-
-        <div onclick="chooseService('Avulso: Corte Social na Tesoura — R$ 75')" class="group py-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface px-4 -mx-4 rounded-xl transition-colors">
-          <div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-signal transition-colors">Corte Social / Clássico na Tesoura</h3>
-            <p class="text-xs text-muted mt-0.5">50 min • Visagismo e caimento natural</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <span class="font-display font-bold text-xl text-white">R$ 75</span>
-            <i data-lucide="plus" class="w-4 h-4 text-muted group-hover:text-signal"></i>
-          </div>
-        </div>
-
-        <div onclick="chooseService('Avulso: Barboterapia Tradicional — R$ 60')" class="group py-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface px-4 -mx-4 rounded-xl transition-colors">
-          <div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-signal transition-colors">Barboterapia Tradicional com Toalha Quente</h3>
-            <p class="text-xs text-muted mt-0.5">35 min • Óleos essenciais, esfoliação e pós-barba</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <span class="font-display font-bold text-xl text-white">R$ 60</span>
-            <i data-lucide="plus" class="w-4 h-4 text-muted group-hover:text-signal"></i>
-          </div>
-        </div>
-
-        <div onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="group py-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface px-4 -mx-4 rounded-xl transition-colors">
-          <div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-signal transition-colors">Combo Corte + Barboterapia</h3>
-            <p class="text-xs text-muted mt-0.5">75 min • Inclui acabamento de sobrancelha</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <span class="font-display font-bold text-xl text-white">R$ 115</span>
-            <i data-lucide="plus" class="w-4 h-4 text-muted group-hover:text-signal"></i>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AGENDAMENTO / ADESÃO AO CLUBE -->
-  <section id="agendar" class="py-24">
-    <div class="max-w-3xl mx-auto px-5 sm:px-8">
-      <div class="text-center space-y-3">
+  <!-- AGENDAMENTO RÁPIDO -->
+  <section id="agendar" class="py-16 sm:py-24">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center space-y-2 mb-8">
         <span class="font-mono text-xs uppercase tracking-widest text-signal">Sem Login • Direto no WhatsApp</span>
         <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase text-white">
-          Agende ou Assine em 15s
+          Agendar Horário
         </h2>
-        <p class="text-sm text-muted">Escolha sua opção abaixo para confirmar seu horário ou ativar seu passe mensal.</p>
       </div>
 
-      <form id="minimal-form" class="mt-12 bg-surface p-7 sm:p-10 rounded-3xl border border-white/10 space-y-6">
+      <form id="minimal-form" class="bg-surface p-6 sm:p-10 rounded-3xl border border-white/10 space-y-5">
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">01. Plano ou Serviço</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">01. Plano ou Serviço</label>
             <select id="service-select" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm font-medium text-white focus:outline-none focus:border-signal">
-              <option>Assinatura: Plano Corte + Barba Ilimitados (R$ 209/mês)</option>
-              <option>Assinatura: Plano Corte Ilimitado (R$ 139/mês)</option>
-              <option>Assinatura: Plano Barba Ilimitada (R$ 119/mês)</option>
+              <option>Assinatura: Corte + Barba Ilimitados (R$ 209/mês)</option>
+              <option>Assinatura: Corte Ilimitado (R$ 139/mês)</option>
+              <option>Assinatura: Barba Ilimitada (R$ 119/mês)</option>
               <option>Avulso: Combo Corte + Barba — R$ 115</option>
               <option>Avulso: Degradê Navalhado (Fade) — R$ 70</option>
               <option>Avulso: Corte Social na Tesoura — R$ 75</option>
@@ -687,10 +462,10 @@
           </div>
 
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">02. Profissional</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">02. Profissional</label>
             <select id="barber-select" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm font-medium text-white focus:outline-none focus:border-signal">
               <option>Qualquer barbeiro disponível</option>
-              <option>Kauã Mendes (Especialista em Fade)</option>
+              <option>Kauã Mendes (Fade & Navalha)</option>
               <option>Lucas Ribeiro (Tesoura & Visagismo)</option>
               <option>Rafael Costa (Barboterapia)</option>
             </select>
@@ -699,13 +474,13 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">03. Data do 1º Horário</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">03. Data</label>
             <input id="date-input" type="date" required class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:outline-none focus:border-signal [color-scheme:dark]" />
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">04. Horário</label>
-            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">04. Horário</label>
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
               <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">10:00</button>
               <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-white/15 font-mono text-xs font-semibold text-zinc-300 hover:border-white transition-all">14:00</button>
               <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl bg-white text-void border border-white font-mono text-xs font-semibold">15:30</button>
@@ -717,48 +492,39 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">05. Seu Nome</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">05. Seu Nome</label>
             <input id="client-name" type="text" required placeholder="Ex: Gabriel Martins" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-signal" />
           </div>
           <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">06. WhatsApp</label>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">06. WhatsApp</label>
             <input type="tel" required placeholder="(21) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-void border border-white/15 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-signal" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-sm uppercase tracking-wider transition-all shadow-lg shadow-signal/25">
-          Confirmar e Enviar para WhatsApp
+        <button type="submit" class="w-full py-4 rounded-full bg-signal hover:bg-signalHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-signal/25">
+          Confirmar Agendamento
         </button>
       </form>
     </div>
   </section>
 
   <!-- FOOTER UNIFICADO -->
-  <footer class="border-t border-white/10 py-14 bg-surface/40 text-xs text-muted">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-      <div class="space-y-2">
-        <div class="flex items-center gap-2 text-white font-display font-bold uppercase text-base">
-          <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
-          <span>STUDIO K CLUB</span>
-        </div>
-        <p>Terça a Sábado • 09h às 20h</p>
-        <p>Av. Mirandela, 450 — Nilópolis, RJ</p>
+  <footer class="border-t border-white/10 py-12 bg-surface/40 text-xs text-muted">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="text-white font-display font-bold uppercase text-sm">STUDIO K CLUB</p>
+        <p>Terça a Sábado • 09h às 20h • Nilópolis, RJ</p>
       </div>
 
-      <div class="flex flex-wrap gap-3 md:justify-center">
-        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-void border border-white/15 hover:border-white text-white font-mono text-[11px] transition-colors">
+      <div class="flex flex-wrap gap-2.5">
+        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-void border border-white/15 hover:border-white text-white font-mono text-[11px]">
           <i data-lucide="map-pin" class="w-3.5 h-3.5 text-signal"></i>
-          <span>Abrir no Maps</span>
+          <span>Maps</span>
         </a>
-        <a href="https://google.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-void border border-signal/40 hover:border-signal text-white font-mono text-[11px] transition-colors">
+        <a href="https://google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-void border border-signal/40 hover:border-signal text-white font-mono text-[11px]">
           <i data-lucide="star" class="w-3.5 h-3.5 text-signal"></i>
           <span>Avaliar & Ganhar Brinde</span>
         </a>
-      </div>
-
-      <div class="md:text-right space-y-1">
-        <p class="text-white font-mono">@studiokbarbearia</p>
-        <p>© 2026 Studio K. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
@@ -766,207 +532,5 @@
   <script>
     lucide.createIcons();
 
-    // Animação Net & Dots com GSAP seguindo o ponteiro
-    const patterns = document.querySelectorAll('.dots, .net');
-    let userMovedPointer = false;
-
-    window.addEventListener('pointermove', (e) => {
-      userMovedPointer = true;
-      patterns.forEach((pattern) => {
-        const rect = pattern.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-        gsap.to(pattern, {
-          duration: 1.2,
-          ease: 'power4.out',
-          overwrite: true,
-          '--mask-x': `${x}%`,
-          '--mask-y': `${y}%`,
-        });
-      });
-    });
-
-    // Movimento automático suave para celular / antes de mover o mouse
-    let angle = 0;
-    function ambientGlowLoop() {
-      if (!userMovedPointer) {
-        angle += 0.018;
-        const x = 50 + Math.cos(angle) * 28;
-        const y = 45 + Math.sin(angle * 0.8) * 22;
-        patterns.forEach((pattern) => {
-          pattern.style.setProperty('--mask-x', `${x}%`);
-          pattern.style.setProperty('--mask-y', `${y}%`);
-        });
-      }
-      requestAnimationFrame(ambientGlowLoop);
-    }
-    ambientGlowLoop();
-
-    // Efeito 3D sutil no Cartão VIP
-    const vipCard = document.getElementById('vip-card');
-    vipCard.addEventListener('mousemove', (e) => {
-      const rect = vipCard.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      vipCard.style.transform = `perspective(900px) rotateY(${x / 25}deg) rotateX(${-y / 25}deg)`;
-    });
-    vipCard.addEventListener('mouseleave', () => {
-      vipCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-    });
-
-    // Calculadora de Economia Interativa (Bento + Barras + Contador GSAP)
-    let calcType = 'combo';
-    let calcFreq = 3;
-    let currentAnimatedAnnual = 1632;
-
-    const calcConfig = {
-      corte: { unit: 70, plan: 139, label: 'cortes' },
-      combo: { unit: 115, plan: 209, label: 'combos' },
-      barba: { unit: 60, plan: 119, label: 'barbas' }
-    };
-
-    function setCalcType(type) {
-      calcType = type;
-      document.querySelectorAll('.calc-type-btn').forEach(btn => {
-        btn.classList.remove('border-2', 'border-signal', 'bg-signal/10');
-        btn.classList.add('border', 'border-white/15', 'bg-surface/40');
-        const sub = btn.querySelector('span:last-child');
-        sub.classList.remove('text-signal', 'font-semibold');
-        sub.classList.add('text-muted');
-      });
-
-      const active = document.getElementById('calc-' + type);
-      active.classList.add('border-2', 'border-signal', 'bg-signal/10');
-      active.classList.remove('border', 'border-white/15', 'bg-surface/40');
-      const activeSub = active.querySelector('span:last-child');
-      activeSub.classList.add('text-signal', 'font-semibold');
-      activeSub.classList.remove('text-muted');
-
-      updateSavings();
-    }
-
-    function setCalcFreq(freq) {
-      calcFreq = freq;
-      document.querySelectorAll('.freq-btn').forEach(btn => {
-        btn.classList.remove('border-2', 'border-signal', 'bg-signal/10');
-        btn.classList.add('border', 'border-white/15', 'bg-surface/40');
-        const sub = btn.querySelector('span:last-child');
-        sub.classList.remove('text-signal', 'font-semibold');
-        sub.classList.add('text-muted');
-      });
-
-      const active = document.getElementById('freq-' + freq);
-      active.classList.add('border-2', 'border-signal', 'bg-signal/10');
-      active.classList.remove('border', 'border-white/15', 'bg-surface/40');
-      const activeSub = active.querySelector('span:last-child');
-      activeSub.classList.add('text-signal', 'font-semibold');
-      activeSub.classList.remove('text-muted');
-
-      updateSavings();
-    }
-
-    function updateSavings() {
-      const cfg = calcConfig[calcType];
-      const monthlyAvulso = cfg.unit * calcFreq;
-      const monthlyPlan = cfg.plan;
-      const monthlyDiff = monthlyAvulso - monthlyPlan;
-      const yearlySavings = monthlyDiff * 12;
-      const freeMonths = Math.floor(yearlySavings / monthlyPlan);
-      const perVisit = (monthlyPlan / calcFreq).toFixed(2).replace('.', ',');
-
-      document.getElementById('visits-badge').textContent = `${calcFreq * 12} visitas no ano`;
-      document.getElementById('avulso-total').textContent = `R$ ${monthlyAvulso}`;
-      document.getElementById('clube-total').textContent = `R$ ${monthlyPlan}`;
-      document.getElementById('cost-per-visit').textContent = `R$ ${perVisit} / visita`;
-
-      // Atualiza largura proporcional das barras (teto R$ 460 = 100%)
-      const avulsoPct = Math.min(100, Math.round((monthlyAvulso / 460) * 100));
-      const clubePct = Math.min(100, Math.round((monthlyPlan / 460) * 100));
-      document.getElementById('bar-avulso').style.width = `${avulsoPct}%`;
-      document.getElementById('bar-clube').style.width = `${clubePct}%`;
-
-      // Insight dinâmico
-      document.getElementById('savings-insight').innerHTML = `
-        Você economiza <strong class="text-white">R$ ${monthlyDiff} por mês</strong> — é como ganhar mais de <strong class="text-signal">${freeMonths} ${freeMonths === 1 ? 'mês' : 'meses'} de ${cfg.label} grátis</strong> no ano.
-      `;
-
-      // Animação suave do valor anual
-      const counter = { val: currentAnimatedAnnual };
-      gsap.to(counter, {
-        val: yearlySavings,
-        duration: 0.45,
-        ease: 'power2.out',
-        onUpdate: () => {
-          const rounded = Math.round(counter.val);
-          document.getElementById('annual-savings').textContent = `R$ ${rounded.toLocaleString('pt-BR')}`;
-        },
-        onComplete: () => {
-          currentAnimatedAnnual = yearlySavings;
-        }
-      });
-    }
-
-    function selectPlanFromCalc() {
-      const planMap = {
-        combo: 'Assinatura: Plano Corte + Barba Ilimitados (R$ 209/mês)',
-        corte: 'Assinatura: Plano Corte Ilimitado (R$ 139/mês)',
-        barba: 'Assinatura: Plano Barba Ilimitada (R$ 119/mês)'
-      };
-      chooseService(planMap[calcType]);
-    }
-
-    // Data padrão e seleção de horário
-    const dateInput = document.getElementById('date-input');
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.value = today;
-    dateInput.min = today;
-
-    let selectedHour = '15:30';
-    function selectHour(btn) {
-      document.querySelectorAll('.hour-btn').forEach(el => {
-        el.classList.remove('bg-white', 'text-void', 'border-white');
-        el.classList.add('border-white/15', 'text-zinc-300');
-      });
-      btn.classList.add('bg-white', 'text-void', 'border-white');
-      btn.classList.remove('border-white/15', 'text-zinc-300');
-      selectedHour = btn.textContent;
-    }
-
-    function chooseService(serviceName) {
-      const select = document.getElementById('service-select');
-      for (let i = 0; i < select.options.length; i++) {
-        if (select.options[i].text === serviceName) {
-          select.selectedIndex = i;
-          break;
-        }
-      }
-      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    document.getElementById('minimal-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const service = document.getElementById('service-select').value;
-      const barber = document.getElementById('barber-select').value;
-      const clientName = document.getElementById('client-name').value;
-      const rawDate = dateInput.value.split('-').reverse().join('/');
-
-      this.innerHTML = `
-        <div class="py-8 text-center space-y-3">
-          <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
-            <i data-lucide="check" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display font-bold text-2xl uppercase text-white">Solicitação Confirmada, ${clientName}!</h3>
-          <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
-            Opção escolhida: <strong class="text-white">${service}</strong><br/>
-            Profissional: <strong class="text-white">${barber}</strong><br/>
-            1º Atendimento: <strong class="text-signal">${rawDate} às ${selectedHour}</strong>
-          </p>
-          <p class="text-xs font-mono text-zinc-500 pt-2">Enviamos os detalhes e o comprovante para o seu WhatsApp.</p>
-        </div>
-      `;
-      lucide.createIcons();
-    });
-  </script>
-</body>
-</html>
+    // Fundo Interativo Net & Dots
+    const patterns = document.querySelectorAll('.dots

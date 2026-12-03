@@ -151,7 +151,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-espresso text-cream antialiased selection:bg-amber selection:text-white overflow-x-hidden">
+<body class="bg-espresso text-cream antialiased selection:bg-amber selection:text-white overflow-x-hidden pb-20 sm:pb-0">
 
   <div class="noise-overlay" aria-hidden="true"></div>
 
@@ -187,7 +187,6 @@
         alt="Ambiente clássico e iluminação quente do Studio K" 
         class="w-full h-full object-cover object-center scale-105 brightness-[0.42] contrast-[1.08]"
       />
-      <!-- Vinheta editorial para leitura impecável -->
       <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-espresso/30"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/45 to-transparent"></div>
     </div>
@@ -218,20 +217,20 @@
         </h1>
 
         <p class="text-sm sm:text-lg text-cream/80 max-w-lg leading-relaxed">
-          Corte, barba com toalha quente e acabamento impecável o mês inteiro por um valor fixo — ou agende seu horário avulso em 15 segundos.
+          Corte, barba com toalha quente e acabamento impecável o mês inteiro por um valor fixo — ou agende seu horário avulso em 10 segundos.
         </p>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-          <a href="#clube" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow">
-            <span>Conhecer o Clube (R$ 119+)</span>
+          <a href="#agendar" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow">
+            <span>Agendar Agora (10s)</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="#agendar" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-espresso/60 hover:bg-espresso backdrop-blur-md border border-cream/25 hover:border-cream text-cream font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
-            <span>Agendar Corte Avulso</span>
+          <a href="#clube" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-espresso/60 hover:bg-espresso backdrop-blur-md border border-cream/25 hover:border-cream text-cream font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
+            <span>Conhecer o Clube (R$ 119+)</span>
           </a>
         </div>
 
-        <!-- Selos de Confiança (estilo Barbearia Carioca) -->
+        <!-- Selos de Confiança -->
         <div class="pt-6 border-t border-cream/15 grid grid-cols-3 gap-4 max-w-md text-xs">
           <div>
             <p class="font-display font-bold text-base sm:text-lg text-cream">4.9 ★</p>
@@ -307,7 +306,7 @@
         </div>
       </div>
 
-      <!-- Lookbook Fotográfico Vivo (Carrossel no celular, Grid 4 colunas no desktop) -->
+      <!-- Lookbook Fotográfico Vivo -->
       <div>
         <div class="flex items-center justify-between mb-5">
           <span class="font-mono text-xs uppercase tracking-widest text-gold">Resultados Reais • @studiokbarbearia</span>
@@ -430,7 +429,7 @@
       </div>
 
       <div class="divide-y divide-cream/10">
-        <button type="button" onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="w-full py-4.5 py-4 flex items-center justify-between text-left group">
+        <button type="button" onclick="chooseService('Avulso: Combo Corte + Barba — R$ 115')" class="w-full py-4 flex items-center justify-between text-left group">
           <div>
             <p class="font-display font-bold text-base sm:text-lg text-cream group-hover:text-amber transition-colors">Combo Corte + Barboterapia</p>
             <p class="text-xs text-stone">75 min • Inclui toalha quente e acabamento de sobrancelha</p>
@@ -465,18 +464,20 @@
     </div>
   </section>
 
-  <!-- AGENDAMENTO RÁPIDO -->
+  <!-- AGENDAMENTO ULTRA-RÁPIDO (PÍLULAS DE DATA + WHATSAPP DIRETO) -->
   <section id="agendar" class="py-16 sm:py-24">
     <div class="max-w-3xl mx-auto px-5">
       <div class="text-center space-y-2 mb-8">
         <span class="font-mono text-xs uppercase tracking-widest text-amber">Sem Login • Direto no WhatsApp</span>
         <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-cream">
-          Reserve seu <span class="font-serif italic font-normal text-4xl sm:text-5xl text-gold">Horário</span>
+          Reserve em <span class="font-serif italic font-normal text-4xl sm:text-5xl text-gold">10 Segundos</span>
         </h2>
+        <p class="text-xs sm:text-sm text-stone">Toque nas opções abaixo e envie sua solicitação pronta direto para o WhatsApp da barbearia.</p>
       </div>
 
-      <form id="minimal-form" class="bg-roast p-6 sm:p-10 rounded-3xl border border-cream/15 space-y-5 shadow-2xl">
+      <form id="minimal-form" class="bg-roast p-6 sm:p-10 rounded-3xl border border-cream/15 space-y-6 shadow-2xl">
         
+        <!-- 01 & 02: Serviço e Profissional -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">01. Plano ou Serviço</label>
@@ -502,37 +503,42 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">03. Data</label>
-            <input id="date-input" type="date" required class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amber [color-scheme:dark]" />
+        <!-- 03: Pílulas de Data Rápida (Geradas automaticamente a partir de hoje) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone">03. Escolha o Dia</label>
+            <span id="selected-date-label" class="font-mono text-[11px] text-gold font-semibold">Hoje</span>
           </div>
-
-          <div class="sm:col-span-2">
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">04. Horário</label>
-            <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">10:00</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">14:00</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl bg-cream text-espresso border border-cream font-mono text-xs font-semibold">15:30</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">17:30</button>
-              <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">19:00</button>
-            </div>
+          <div id="date-pills-container" class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+            <!-- Preenchido via JS com Hoje, Amanhã, próximos dias + botão Outro -->
+          </div>
+          <!-- Input de data oculto, aparece apenas se clicar em "Outro" -->
+          <div id="custom-date-wrap" class="hidden mt-3">
+            <input id="custom-date-input" type="date" class="w-full px-4 py-3 rounded-xl bg-espresso border border-amber text-sm text-cream focus:outline-none [color-scheme:dark]" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">05. Seu Nome</label>
-            <input id="client-name" type="text" required placeholder="Ex: Gabriel Martins" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream placeholder-stone/50 focus:outline-none focus:border-amber" />
-          </div>
-          <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">06. WhatsApp</label>
-            <input type="tel" required placeholder="(21) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream placeholder-stone/50 focus:outline-none focus:border-amber" />
+        <!-- 04: Horário -->
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">04. Horário Preferido</label>
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+            <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">10:00</button>
+            <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">14:00</button>
+            <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl bg-cream text-espresso border border-cream font-mono text-xs font-semibold">15:30</button>
+            <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">17:30</button>
+            <button type="button" onclick="selectHour(this)" class="hour-btn py-3.5 rounded-xl border border-cream/15 font-mono text-xs font-semibold text-cream/75 hover:border-cream transition-all">19:00</button>
           </div>
         </div>
 
-        <button type="submit" class="w-full py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow">
-          Confirmar Agendamento
+        <!-- 05: Apenas o Nome (sem pedir telefone duplicado) -->
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">05. Seu Nome</label>
+          <input id="client-name" type="text" required placeholder="Como podemos te chamar?" class="w-full px-4 py-3.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream placeholder-stone/50 focus:outline-none focus:border-amber" />
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-full bg-amber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all amber-glow flex items-center justify-center gap-2.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Confirmar no WhatsApp Agora</span>
         </button>
       </form>
     </div>
@@ -559,8 +565,22 @@
     </div>
   </footer>
 
+  <!-- BARRA FIXA DE AGENDAMENTO RÁPIDO NO CELULAR (sm:hidden) -->
+  <div id="mobile-sticky-bar" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-espresso/95 backdrop-blur-md border-t border-cream/15 px-4 py-3 flex items-center justify-between gap-3 transition-transform duration-300">
+    <div>
+      <p class="font-display font-bold text-xs uppercase text-cream">Agendamento Rápido</p>
+      <p class="font-mono text-[10px] text-gold">Sem login • Direto no WhatsApp</p>
+    </div>
+    <a href="#agendar" class="px-5 py-2.5 rounded-full bg-amber text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-amber/25 shrink-0">
+      Agendar
+    </a>
+  </div>
+
   <script>
     lucide.createIcons();
+
+    // Número de WhatsApp da Barbearia (formato internacional sem + ou espaços)
+    const BARBERSHOP_WHATSAPP = '5521999999999';
 
     // Fundo Interativo Net & Dots
     const patterns = document.querySelectorAll('.dots, .net');
@@ -596,6 +616,20 @@
       requestAnimationFrame(ambientGlowLoop);
     }
     ambientGlowLoop();
+
+    // Esconder barra fixa mobile quando já estiver na seção de agendamento
+    const agendarSection = document.getElementById('agendar');
+    const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          mobileStickyBar.classList.add('translate-y-full');
+        } else {
+          mobileStickyBar.classList.remove('translate-y-full');
+        }
+      });
+    }, { threshold: 0.25 });
+    observer.observe(agendarSection);
 
     // Abas do Clube de Assinatura
     let activePlanKey = 'combo';
@@ -675,12 +709,88 @@
       chooseService(plansData[activePlanKey].optionText);
     }
 
-    // Agendamento
-    const dateInput = document.getElementById('date-input');
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.value = today;
-    dateInput.min = today;
+    // Geração das Pílulas de Data Rápida (Hoje, Amanhã + 2 próximos dias úteis + Outro)
+    let selectedDateText = '';
+    const datePillsContainer = document.getElementById('date-pills-container');
+    const customDateWrap = document.getElementById('custom-date-wrap');
+    const customDateInput = document.getElementById('custom-date-input');
+    const selectedDateLabel = document.getElementById('selected-date-label');
 
+    function buildDatePills() {
+      const weekNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const now = new Date();
+      customDateInput.min = now.toISOString().split('T')[0];
+
+      let pillsHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + i);
+        const dayNum = String(d.getDate()).padStart(2, '0');
+        const monthNum = String(d.getMonth() + 1).padStart(2, '0');
+        const weekLabel = i === 0 ? 'Hoje' : (i === 1 ? 'Amanhã' : weekNames[d.getDay()]);
+        const fullLabel = `${weekLabel} (${dayNum}/${monthNum})`;
+
+        if (i === 0) selectedDateText = fullLabel;
+
+        const activeClasses = i === 0
+          ? 'bg-cream text-espresso border-cream'
+          : 'border-cream/15 text-cream/80 hover:border-cream';
+
+        pillsHTML += `
+          <button type="button" onclick="selectDatePill(this, '${fullLabel}')" class="date-pill py-2.5 px-1 rounded-xl border ${activeClasses} flex flex-col items-center justify-center transition-all">
+            <span class="font-mono text-[10px] uppercase font-bold">${weekLabel}</span>
+            <span class="font-mono text-[11px] opacity-80">${dayNum}/${monthNum}</span>
+          </button>
+        `;
+      }
+
+      // 5º botão: Outro dia (abre o calendário nativo apenas se necessário)
+      pillsHTML += `
+        <button type="button" onclick="openCustomDate(this)" class="date-pill py-2.5 px-1 rounded-xl border border-cream/15 text-cream/80 hover:border-cream flex flex-col items-center justify-center transition-all">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 mb-0.5 text-amber"></i>
+          <span class="font-mono text-[10px] uppercase font-bold">Outro</span>
+        </button>
+      `;
+
+      datePillsContainer.innerHTML = pillsHTML;
+      selectedDateLabel.textContent = selectedDateText;
+      lucide.createIcons();
+    }
+
+    function selectDatePill(btn, label) {
+      document.querySelectorAll('.date-pill').forEach(el => {
+        el.classList.remove('bg-cream', 'text-espresso', 'border-cream');
+        el.classList.add('border-cream/15', 'text-cream/80');
+      });
+      btn.classList.add('bg-cream', 'text-espresso', 'border-cream');
+      btn.classList.remove('border-cream/15', 'text-cream/80');
+      customDateWrap.classList.add('hidden');
+      selectedDateText = label;
+      selectedDateLabel.textContent = label;
+    }
+
+    function openCustomDate(btn) {
+      document.querySelectorAll('.date-pill').forEach(el => {
+        el.classList.remove('bg-cream', 'text-espresso', 'border-cream');
+        el.classList.add('border-cream/15', 'text-cream/80');
+      });
+      btn.classList.add('bg-cream', 'text-espresso', 'border-cream');
+      btn.classList.remove('border-cream/15', 'text-cream/80');
+      customDateWrap.classList.remove('hidden');
+      customDateInput.focus();
+    }
+
+    customDateInput.addEventListener('change', function() {
+      if (this.value) {
+        const formatted = this.value.split('-').reverse().join('/');
+        selectedDateText = formatted;
+        selectedDateLabel.textContent = formatted;
+      }
+    });
+
+    buildDatePills();
+
+    // Seleção de Horário
     let selectedHour = '15:30';
     function selectHour(btn) {
       document.querySelectorAll('.hour-btn').forEach(el => {
@@ -703,28 +813,17 @@
       document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
     }
 
+    // Disparo Direto para o WhatsApp com Mensagem Formatada
     document.getElementById('minimal-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const service = document.getElementById('service-select').value;
       const barber = document.getElementById('barber-select').value;
-      const clientName = document.getElementById('client-name').value;
-      const rawDate = dateInput.value.split('-').reverse().join('/');
+      const clientName = document.getElementById('client-name').value.trim();
 
-      this.innerHTML = `
-        <div class="py-8 text-center space-y-3">
-          <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
-            <i data-lucide="check" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display font-bold text-2xl text-cream">Tudo Certo, ${clientName}!</h3>
-          <p class="text-sm text-stone max-w-md mx-auto leading-relaxed">
-            Opção: <strong class="text-cream">${service}</strong><br/>
-            Profissional: <strong class="text-cream">${barber}</strong><br/>
-            Horário: <strong class="text-amber">${rawDate} às ${selectedHour}</strong>
-          </p>
-          <p class="text-xs font-mono text-stone pt-2">Comprovante enviado para o seu WhatsApp.</p>
-        </div>
-      `;
-      lucide.createIcons();
+      const message = `Fala, Studio K! Meu nome é *${clientName}*.\n\nGostaria de confirmar:\n• *Opção:* ${service}\n• *Profissional:* ${barber}\n• *Data:* ${selectedDateText}\n• *Horário:* ${selectedHour}`;
+
+      const whatsappUrl = `https://wa.me/${BARBERSHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
     });
   </script>
 </body>
